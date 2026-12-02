@@ -10,8 +10,7 @@
       whatsapp: "Conversar no WhatsApp",
       whatsappDetail: "Abra o WhatsApp para falar com a equipe.",
       whatsappUnavailable: "WhatsApp indisponível",
-      whatsappFallback: "Você pode preparar sua mensagem no formulário abaixo.",
-      whatsappMessage: "Olá! Gostaria de conversar com a equipe da Aureum sobre uma assessoria internacional."
+      whatsappFallback: "Você pode preparar sua mensagem no formulário abaixo."
     },
     en: {
       title: 'Tell us about your plans',
@@ -20,8 +19,7 @@
       whatsapp: "Chat on WhatsApp",
       whatsappDetail: "Open WhatsApp to talk with our team.",
       whatsappUnavailable: "WhatsApp unavailable",
-      whatsappFallback: "You can prepare your message using the form below.",
-      whatsappMessage: "Hello! I would like to speak with the Aureum team about international advisory services."
+      whatsappFallback: "You can prepare your message using the form below."
     },
     es: {
       title: 'Cuéntanos sobre tu proyecto',
@@ -30,8 +28,7 @@
       whatsapp: "Hablar por WhatsApp",
       whatsappDetail: "Abre WhatsApp para hablar con el equipo.",
       whatsappUnavailable: "WhatsApp no disponible",
-      whatsappFallback: "Puedes preparar tu mensaje con el formulario de abajo.",
-      whatsappMessage: "Hola. Me gustaría hablar con el equipo de Aureum sobre asesoría internacional."
+      whatsappFallback: "Puedes preparar tu mensaje con el formulario de abajo."
     },
     fr: {
       title: 'Parlez-nous de votre projet',
@@ -40,8 +37,7 @@
       whatsapp: "Échanger sur WhatsApp",
       whatsappDetail: "Ouvrez WhatsApp pour échanger avec notre équipe.",
       whatsappUnavailable: "WhatsApp indisponible",
-      whatsappFallback: "Vous pouvez préparer votre message avec le formulaire ci-dessous.",
-      whatsappMessage: "Bonjour. Je souhaite échanger avec l’équipe Aureum au sujet de l’accompagnement international."
+      whatsappFallback: "Vous pouvez préparer votre message avec le formulaire ci-dessous."
     },
     de: {
       title: 'Erzählen Sie uns von Ihrem Vorhaben',
@@ -50,8 +46,7 @@
       whatsapp: "Über WhatsApp schreiben",
       whatsappDetail: "Öffnen Sie WhatsApp, um mit unserem Team zu sprechen.",
       whatsappUnavailable: "WhatsApp nicht verfügbar",
-      whatsappFallback: "Sie können Ihre Nachricht mit dem Formular unten vorbereiten.",
-      whatsappMessage: "Hallo. Ich möchte mit dem Aureum-Team über internationale Beratung sprechen."
+      whatsappFallback: "Sie können Ihre Nachricht mit dem Formular unten vorbereiten."
     }
   };
 
@@ -125,12 +120,13 @@
     heading.appendChild(alternative);
 
     function updateWhatsApp() {
-      var number = String((window.AUREUM_INTEGRATIONS || {}).whatsappNumber || '').replace(/\D/g, '');
-      var available = /^[1-9]\d{9,14}$/.test(number);
+      var integrations = window.AUREUM_INTEGRATIONS || {};
+      var number = String(integrations.whatsappNumber || '').replace(/\D/g, '');
+      var available = /^[1-9]\d{9,14}$/.test(number) && Boolean(integrations.whatsappMessage);
       whatsappLabel.textContent = available ? copy.whatsapp : copy.whatsappUnavailable;
       whatsappDetail.textContent = available ? copy.whatsappDetail : copy.whatsappFallback;
       if (available) {
-        whatsapp.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(copy.whatsappMessage);
+        whatsapp.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(integrations.whatsappMessage);
         whatsapp.removeAttribute('aria-disabled');
         whatsapp.removeAttribute('tabindex');
         whatsapp.removeAttribute('role');

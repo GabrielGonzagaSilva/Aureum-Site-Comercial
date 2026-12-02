@@ -30,7 +30,7 @@
       privacyLink: "Política de privacidade", unconfigured: "O WhatsApp oficial da Aureum ainda não está configurado. Nenhum dado foi enviado ou armazenado.",
       invalid: "Informe um telefone válido com código do país, por exemplo +55 11 99999-9999.",
       confirm: "WhatsApp aberto. Revise e envie a mensagem para concluir.",
-      directMessage: "Olá! Gostaria de conversar com a equipe da Aureum sobre uma assessoria internacional.",
+      directMessage: "Olá! Vim pelo site da Aureum e gostaria de saber como vocês podem me ajudar a planejar minha mudança para outro país.",
       callbackMessage: "Olá! Gostaria que a equipe da Aureum entrasse em contato comigo. Meu telefone é {phone}. Autorizo o uso deste número exclusivamente para retorno sobre esta solicitação."
     },
     en: {
@@ -43,7 +43,7 @@
       privacyLink: "Privacy policy", unconfigured: "Aureum's official WhatsApp number has not been configured. No information was sent or stored.",
       invalid: "Enter a valid phone number with its country code, for example +1 202 555 0147.",
       confirm: "WhatsApp opened. Review and send the message to complete your request.",
-      directMessage: "Hello! I would like to speak with the Aureum team about international advisory services.",
+      directMessage: "Hello! I found you through the Aureum website and would like to know how you can help me plan my move abroad.",
       callbackMessage: "Hello! I would like the Aureum team to contact me. My phone number is {phone}. I authorize the use of this number solely to respond to this request."
     },
     es: {
@@ -56,7 +56,7 @@
       privacyLink: "Política de privacidad", unconfigured: "El WhatsApp oficial de Aureum aún no está configurado. No se envió ni almacenó ningún dato.",
       invalid: "Introduce un teléfono válido con el código del país, por ejemplo +34 600 000 000.",
       confirm: "WhatsApp está abierto. Revisa y envía el mensaje para completar tu solicitud.",
-      directMessage: "Hola. Me gustaría hablar con el equipo de Aureum sobre asesoría internacional.",
+      directMessage: "¡Hola! Llegué desde el sitio web de Aureum y me gustaría saber cómo pueden ayudarme a planificar mi mudanza a otro país.",
       callbackMessage: "Hola. Me gustaría que el equipo de Aureum se pusiera en contacto conmigo. Mi teléfono es {phone}. Autorizo el uso de este número exclusivamente para responder a esta solicitud."
     },
     fr: {
@@ -69,7 +69,7 @@
       privacyLink: "Politique de confidentialité", unconfigured: "Le numéro WhatsApp officiel d'Aureum n'est pas encore configuré. Aucune donnée n'a été envoyée ni enregistrée.",
       invalid: "Saisissez un numéro valide avec l'indicatif du pays, par exemple +33 6 12 34 56 78.",
       confirm: "WhatsApp est ouvert. Vérifiez et envoyez le message pour terminer votre demande.",
-      directMessage: "Bonjour. Je souhaite échanger avec l'équipe Aureum au sujet de l'accompagnement international.",
+      directMessage: "Bonjour ! Je viens du site d’Aureum et j’aimerais savoir comment vous pouvez m’aider à préparer mon déménagement à l’étranger.",
       callbackMessage: "Bonjour. Je souhaite être contacté par l'équipe Aureum. Mon téléphone est le {phone}. J'autorise l'utilisation de ce numéro uniquement pour répondre à cette demande."
     },
     de: {
@@ -82,11 +82,14 @@
       privacyLink: "Datenschutzerklärung", unconfigured: "Die offizielle WhatsApp-Nummer von Aureum ist noch nicht eingerichtet. Es wurden keine Daten gesendet oder gespeichert.",
       invalid: "Geben Sie eine gültige Telefonnummer mit Ländervorwahl ein, zum Beispiel +49 1512 3456789.",
       confirm: "WhatsApp wurde geöffnet. Prüfen und senden Sie die Nachricht, um Ihre Anfrage abzuschließen.",
-      directMessage: "Hallo. Ich möchte mit dem Aureum-Team über internationale Beratung sprechen.",
+      directMessage: "Hallo! Ich bin über die Aureum-Website hier und würde gerne wissen, wie Sie mir bei der Planung meines Umzugs ins Ausland helfen können.",
       callbackMessage: "Hallo. Ich möchte vom Aureum-Team kontaktiert werden. Meine Telefonnummer ist {phone}. Ich erlaube die Verwendung dieser Nummer ausschließlich zur Beantwortung dieser Anfrage."
     }
   };
   const t = copy[lang] || copy.pt;
+  const integrations = window.AUREUM_INTEGRATIONS ||= {};
+  integrations.whatsappNumber ||= "5511921723666";
+  integrations.whatsappMessage = t.directMessage;
   const instagram = document.querySelector('footer a.f-social-link[href^="https://www.instagram.com/"]');
   const instagramLabel = {
     pt: 'Abrir Instagram', en: 'Open Instagram', es: 'Abrir Instagram',
@@ -118,17 +121,20 @@
 
   const title = panel.querySelector("#contact-panel-title") || panel.querySelector(".contact-panel-title") || panel.querySelector("h2");
   const eyebrow = panel.querySelector("#contact-panel-eyebrow") || panel.querySelector(".contact-panel-eyebrow") || panel.querySelector(".contact-eyebrow");
-  const getNumber = () => String((window.AUREUM_INTEGRATIONS && window.AUREUM_INTEGRATIONS.whatsappNumber) || "").replace(/\D/g, "");
+  const getNumber = () => String(integrations.whatsappNumber || "").replace(/\D/g, "");
   const configured = () => getNumber().length >= 10 && getNumber().length <= 15;
+  const whatsappUrl = (number, message) => "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
   const openWhatsApp = (message, status) => {
     const number = getNumber();
     if (number.length < 10 || number.length > 15) {
       if (status) status.textContent = t.unconfigured;
       return;
     }
-    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = url;
+    const link = document.createElement("a");
+    link.href = whatsappUrl(number, message);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.click();
     if (status) status.textContent = t.confirm;
   };
 
@@ -158,7 +164,16 @@
         if (description) description.textContent = instagram.getAttribute('aria-label') || instagramLabel;
       }
     }
-    if (directButton) directButton.addEventListener("click", () => openWhatsApp(t.directMessage, directStatus));
+    if (active && directButton) {
+      const link = document.createElement("a");
+      link.id = directButton.id;
+      link.className = directButton.className;
+      link.href = whatsappUrl(getNumber(), t.directMessage);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = directButton.textContent;
+      directButton.replaceWith(link);
+    }
     if (form) form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!configured()) {

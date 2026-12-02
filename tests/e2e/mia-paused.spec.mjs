@@ -16,10 +16,24 @@ for (const locale of ['', 'en/', 'es/', 'fr/', 'de/']) {
       await page.locator('#launch-whatsapp').click();
       await expect(page.locator('#contact-panel')).toBeVisible();
       await expect(page.locator('#contact-panel')).toHaveAttribute('data-current-view', 'whatsapp');
-      await expect(page.locator('#contact-panel a[href="https://www.instagram.com/aureum.assessoria/"]')).toBeVisible();
-      await expect(page.locator('#aureum-callback-form')).toHaveCount(0);
+      const link = page.locator('#contact-panel #aureum-send-whatsapp');
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('target', '_blank');
+      const url = new URL(await link.getAttribute('href'));
+      expect(url.origin + url.pathname).toBe('https://wa.me/5511921723666');
+      const message = url.searchParams.get('text');
+      if (locale === '') {
+        expect(message).toBe('Olá! Vim pelo site da Aureum e gostaria de saber como vocês podem me ajudar a planejar minha mudança para outro país.');
+      } else {
+        expect(message).toContain('Aureum');
+      }
       await page.locator('#contact-panel .contact-close').click();
       await expect(page.locator('#contact-panel')).toBeHidden();
+      await page.locator('#hdr .btn-hdr').evaluate(button => button.click());
+      const modalLink = page.locator('#aureum-lead-dialog .aureum-lead-dialog__whatsapp');
+      await expect(modalLink).toBeVisible();
+      await expect(modalLink).toHaveAttribute('href', url.href);
+      await page.locator('.aureum-lead-dialog__close').click();
     });
   }
 }
