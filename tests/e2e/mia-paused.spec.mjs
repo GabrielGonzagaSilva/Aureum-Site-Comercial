@@ -16,7 +16,10 @@ for (const locale of ['', 'en/', 'es/', 'fr/', 'de/']) {
       await page.locator('#launch-whatsapp').click();
       await expect(page.locator('#contact-panel')).toBeVisible();
       await expect(page.locator('#contact-panel')).toHaveAttribute('data-current-view', 'whatsapp');
-      const link = page.locator('#contact-panel #aureum-send-whatsapp');
+      const whatsappView = page.locator('#contact-panel .contact-view[data-view="whatsapp"]');
+      await expect(whatsappView.locator('form, input, button')).toHaveCount(0);
+      await expect(whatsappView.getByRole('link')).toHaveCount(1);
+      const link = whatsappView.locator('#aureum-send-whatsapp');
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute('target', '_blank');
       const url = new URL(await link.getAttribute('href'));

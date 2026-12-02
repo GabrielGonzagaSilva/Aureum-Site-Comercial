@@ -21,69 +21,39 @@
   const lang = (document.documentElement.lang || "pt-BR").toLowerCase().split("-")[0];
   const copy = {
     pt: {
-      title: "Fale com a Aureum", subtitle: "Escolha como prefere conversar.", miaRole: "Assistente virtual",
+      title: "Fale com a Aureum", subtitle: "Atendimento", miaRole: "Assistente virtual",
       directTitle: "Enviar mensagem", directText: "Fale diretamente com a equipe da Aureum pelo WhatsApp.",
-      directButton: "Enviar mensagem no WhatsApp", callbackTitle: "Prefiro receber contato",
-      callbackText: "Informe seu telefone com código do país para solicitar um retorno.",
-      phoneLabel: "Seu telefone com código do país", phonePlaceholder: "+55 11 99999-9999",
-      callbackButton: "Solicitar contato", privacyText: "Ao continuar, seu número será incluído em uma mensagem para a equipe da Aureum. A mensagem só será enviada após sua confirmação no WhatsApp.",
-      privacyLink: "Política de privacidade", unconfigured: "O WhatsApp oficial da Aureum ainda não está configurado. Nenhum dado foi enviado ou armazenado.",
-      invalid: "Informe um telefone válido com código do país, por exemplo +55 11 99999-9999.",
-      confirm: "WhatsApp aberto. Revise e envie a mensagem para concluir.",
-      directMessage: "Olá! Vim pelo site da Aureum e gostaria de saber como vocês podem me ajudar a planejar minha mudança para outro país.",
-      callbackMessage: "Olá! Gostaria que a equipe da Aureum entrasse em contato comigo. Meu telefone é {phone}. Autorizo o uso deste número exclusivamente para retorno sobre esta solicitação."
+      directButton: "Enviar mensagem no WhatsApp",
+      unconfigured: "O WhatsApp oficial da Aureum ainda não está configurado. Nenhum dado foi enviado ou armazenado.",
+      directMessage: "Olá! Vim pelo site da Aureum e gostaria de saber como vocês podem me ajudar a planejar minha mudança para outro país."
     },
     en: {
-      title: "Contact Aureum", subtitle: "Choose how you would like to get in touch.", miaRole: "Virtual assistant",
+      title: "Contact Aureum", subtitle: "Contact", miaRole: "Virtual assistant",
       directTitle: "Send a message", directText: "Talk directly with the Aureum team on WhatsApp.",
-      directButton: "Send a WhatsApp message", callbackTitle: "I would prefer a callback",
-      callbackText: "Enter your phone number with its country code to request a return contact.",
-      phoneLabel: "Phone number with country code", phonePlaceholder: "+1 202 555 0147",
-      callbackButton: "Request contact", privacyText: "Your number will be included in a message to the Aureum team. The message is sent only after you confirm it in WhatsApp.",
-      privacyLink: "Privacy policy", unconfigured: "Aureum's official WhatsApp number has not been configured. No information was sent or stored.",
-      invalid: "Enter a valid phone number with its country code, for example +1 202 555 0147.",
-      confirm: "WhatsApp opened. Review and send the message to complete your request.",
-      directMessage: "Hello! I found you through the Aureum website and would like to know how you can help me plan my move abroad.",
-      callbackMessage: "Hello! I would like the Aureum team to contact me. My phone number is {phone}. I authorize the use of this number solely to respond to this request."
+      directButton: "Send a WhatsApp message",
+      unconfigured: "Aureum's official WhatsApp number has not been configured. No information was sent or stored.",
+      directMessage: "Hello! I found you through the Aureum website and would like to know how you can help me plan my move abroad."
     },
     es: {
-      title: "Habla con Aureum", subtitle: "Elige cómo prefieres comunicarte.", miaRole: "Asistente virtual",
+      title: "Habla con Aureum", subtitle: "Atención al cliente", miaRole: "Asistente virtual",
       directTitle: "Enviar un mensaje", directText: "Habla directamente con el equipo de Aureum por WhatsApp.",
-      directButton: "Enviar mensaje por WhatsApp", callbackTitle: "Prefiero que me contacten",
-      callbackText: "Indica tu teléfono con el código del país para solicitar una respuesta.",
-      phoneLabel: "Teléfono con código del país", phonePlaceholder: "+34 600 000 000",
-      callbackButton: "Solicitar contacto", privacyText: "Tu número se incluirá en un mensaje para el equipo de Aureum. El mensaje solo se enviará cuando lo confirmes en WhatsApp.",
-      privacyLink: "Política de privacidad", unconfigured: "El WhatsApp oficial de Aureum aún no está configurado. No se envió ni almacenó ningún dato.",
-      invalid: "Introduce un teléfono válido con el código del país, por ejemplo +34 600 000 000.",
-      confirm: "WhatsApp está abierto. Revisa y envía el mensaje para completar tu solicitud.",
-      directMessage: "¡Hola! Llegué desde el sitio web de Aureum y me gustaría saber cómo pueden ayudarme a planificar mi mudanza a otro país.",
-      callbackMessage: "Hola. Me gustaría que el equipo de Aureum se pusiera en contacto conmigo. Mi teléfono es {phone}. Autorizo el uso de este número exclusivamente para responder a esta solicitud."
+      directButton: "Enviar mensaje por WhatsApp",
+      unconfigured: "El WhatsApp oficial de Aureum aún no está configurado. No se envió ni almacenó ningún dato.",
+      directMessage: "¡Hola! Llegué desde el sitio web de Aureum y me gustaría saber cómo pueden ayudarme a planificar mi mudanza a otro país."
     },
     fr: {
-      title: "Contacter Aureum", subtitle: "Choisissez votre mode de contact.", miaRole: "Assistant virtuel",
+      title: "Contacter Aureum", subtitle: "Service client", miaRole: "Assistant virtuel",
       directTitle: "Envoyer un message", directText: "Échangez directement avec l'équipe Aureum sur WhatsApp.",
-      directButton: "Envoyer un message WhatsApp", callbackTitle: "Je préfère être recontacté",
-      callbackText: "Indiquez votre téléphone avec l'indicatif du pays pour demander un rappel.",
-      phoneLabel: "Téléphone avec indicatif du pays", phonePlaceholder: "+33 6 12 34 56 78",
-      callbackButton: "Demander un rappel", privacyText: "Votre numéro sera inclus dans un message à l'équipe Aureum. L'envoi ne sera effectué qu'après votre confirmation dans WhatsApp.",
-      privacyLink: "Politique de confidentialité", unconfigured: "Le numéro WhatsApp officiel d'Aureum n'est pas encore configuré. Aucune donnée n'a été envoyée ni enregistrée.",
-      invalid: "Saisissez un numéro valide avec l'indicatif du pays, par exemple +33 6 12 34 56 78.",
-      confirm: "WhatsApp est ouvert. Vérifiez et envoyez le message pour terminer votre demande.",
-      directMessage: "Bonjour ! Je viens du site d’Aureum et j’aimerais savoir comment vous pouvez m’aider à préparer mon déménagement à l’étranger.",
-      callbackMessage: "Bonjour. Je souhaite être contacté par l'équipe Aureum. Mon téléphone est le {phone}. J'autorise l'utilisation de ce numéro uniquement pour répondre à cette demande."
+      directButton: "Envoyer un message WhatsApp",
+      unconfigured: "Le numéro WhatsApp officiel d'Aureum n'est pas encore configuré. Aucune donnée n'a été envoyée ni enregistrée.",
+      directMessage: "Bonjour ! Je viens du site d’Aureum et j’aimerais savoir comment vous pouvez m’aider à préparer mon déménagement à l’étranger."
     },
     de: {
-      title: "Aureum kontaktieren", subtitle: "Wählen Sie Ihren bevorzugten Kontaktweg.", miaRole: "Virtueller Assistent",
+      title: "Aureum kontaktieren", subtitle: "Kundenservice", miaRole: "Virtueller Assistent",
       directTitle: "Nachricht senden", directText: "Kontaktieren Sie das Aureum-Team direkt über WhatsApp.",
-      directButton: "WhatsApp-Nachricht senden", callbackTitle: "Ich möchte kontaktiert werden",
-      callbackText: "Geben Sie Ihre Telefonnummer mit Ländervorwahl ein, um einen Rückruf anzufordern.",
-      phoneLabel: "Telefonnummer mit Ländervorwahl", phonePlaceholder: "+49 1512 3456789",
-      callbackButton: "Kontakt anfordern", privacyText: "Ihre Nummer wird in eine Nachricht an das Aureum-Team eingefügt. Die Nachricht wird erst nach Ihrer Bestätigung in WhatsApp gesendet.",
-      privacyLink: "Datenschutzerklärung", unconfigured: "Die offizielle WhatsApp-Nummer von Aureum ist noch nicht eingerichtet. Es wurden keine Daten gesendet oder gespeichert.",
-      invalid: "Geben Sie eine gültige Telefonnummer mit Ländervorwahl ein, zum Beispiel +49 1512 3456789.",
-      confirm: "WhatsApp wurde geöffnet. Prüfen und senden Sie die Nachricht, um Ihre Anfrage abzuschließen.",
-      directMessage: "Hallo! Ich bin über die Aureum-Website hier und würde gerne wissen, wie Sie mir bei der Planung meines Umzugs ins Ausland helfen können.",
-      callbackMessage: "Hallo. Ich möchte vom Aureum-Team kontaktiert werden. Meine Telefonnummer ist {phone}. Ich erlaube die Verwendung dieser Nummer ausschließlich zur Beantwortung dieser Anfrage."
+      directButton: "WhatsApp-Nachricht senden",
+      unconfigured: "Die offizielle WhatsApp-Nummer von Aureum ist noch nicht eingerichtet. Es wurden keine Daten gesendet oder gespeichert.",
+      directMessage: "Hallo! Ich bin über die Aureum-Website hier und würde gerne wissen, wie Sie mir bei der Planung meines Umzugs ins Ausland helfen können."
     }
   };
   const t = copy[lang] || copy.pt;
@@ -105,16 +75,6 @@
           '<button type="button" class="contact-primary" id="aureum-send-whatsapp">', escapeHtml(t.directButton), '</button>',
           '<p class="contact-status" id="aureum-whatsapp-status" role="status" aria-live="polite"></p>',
         '</section>',
-        '<section class="contact-option">',
-          '<div class="contact-option-copy"><h3>', escapeHtml(t.callbackTitle), '</h3><p>', escapeHtml(t.callbackText), '</p></div>',
-          '<form id="aureum-callback-form" class="aureum-callback-form">',
-            '<label for="aureum-callback-phone">', escapeHtml(t.phoneLabel), '</label>',
-            '<input id="aureum-callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="', escapeHtml(t.phonePlaceholder), '" required aria-describedby="aureum-phone-note">',
-            '<button type="submit" class="contact-primary" id="aureum-callback-submit">', escapeHtml(t.callbackButton), '</button>',
-          '</form>',
-          '<p class="contact-note" id="aureum-phone-note">', escapeHtml(t.privacyText), ' <a href="/privacidade.html">', escapeHtml(t.privacyLink), '</a>.</p>',
-          '<p class="contact-status" id="aureum-callback-status" role="status" aria-live="polite"></p>',
-        '</section>',
       '</div>'
     ].join('');
   }
@@ -124,34 +84,14 @@
   const getNumber = () => String(integrations.whatsappNumber || "").replace(/\D/g, "");
   const configured = () => getNumber().length >= 10 && getNumber().length <= 15;
   const whatsappUrl = (number, message) => "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-  const openWhatsApp = (message, status) => {
-    const number = getNumber();
-    if (number.length < 10 || number.length > 15) {
-      if (status) status.textContent = t.unconfigured;
-      return;
-    }
-    const link = document.createElement("a");
-    link.href = whatsappUrl(number, message);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.click();
-    if (status) status.textContent = t.confirm;
-  };
 
   if (whatsappView) {
     const directButton = whatsappView.querySelector("#aureum-send-whatsapp");
     const directStatus = whatsappView.querySelector("#aureum-whatsapp-status");
-    const form = whatsappView.querySelector("#aureum-callback-form");
-    const phoneInput = whatsappView.querySelector("#aureum-callback-phone");
-    const submitButton = whatsappView.querySelector("#aureum-callback-submit");
-    const callbackStatus = whatsappView.querySelector("#aureum-callback-status");
     const active = configured();
     if (directButton) directButton.disabled = !active;
-    if (phoneInput) phoneInput.disabled = !active;
-    if (submitButton) submitButton.disabled = !active;
     if (!active) {
       if (directStatus) directStatus.textContent = t.unconfigured;
-      if (form) form.closest('.contact-option').remove();
       if (instagram && directButton) {
         const instagramLink = document.createElement('a');
         instagramLink.className = directButton.className;
@@ -174,24 +114,6 @@
       link.textContent = directButton.textContent;
       directButton.replaceWith(link);
     }
-    if (form) form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!configured()) {
-        if (callbackStatus) callbackStatus.textContent = t.unconfigured;
-        return;
-      }
-      const raw = String(phoneInput.value || "").trim();
-      const digits = raw.replace(/\D/g, "");
-      if (!raw.startsWith("+") || digits.length < 8 || digits.length > 15) {
-        phoneInput.setAttribute("aria-invalid", "true");
-        if (callbackStatus) callbackStatus.textContent = t.invalid;
-        phoneInput.focus();
-        return;
-      }
-      phoneInput.removeAttribute("aria-invalid");
-      openWhatsApp(t.callbackMessage.replace("{phone}", "+" + digits), callbackStatus);
-    });
-    if (phoneInput) phoneInput.addEventListener("input", () => phoneInput.removeAttribute("aria-invalid"));
   }
 
   const titleEl = panel.querySelector("#contact-panel-title") || panel.querySelector(".contact-panel-title") || panel.querySelector("h2");

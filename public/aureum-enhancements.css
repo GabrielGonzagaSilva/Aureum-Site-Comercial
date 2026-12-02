@@ -24,12 +24,6 @@
 .contact-primary { min-height:44px; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 18px; border:0; border-radius:999px !important; color:var(--aureum-ivory); background:var(--aureum-forest); font:600 12px/1 Inter, sans-serif; cursor:pointer; transition:background-color .18s ease, transform .18s ease, opacity .18s ease; }
 .contact-primary:disabled { opacity:.46; cursor:not-allowed; transform:none; }
 @media (hover:hover) { .contact-primary:not(:disabled):hover { background:var(--aureum-emerald); transform:translateY(-1px); } }
-.aureum-callback-form { display:flex; flex-direction:column; gap:8px; }
-.aureum-callback-form label { color:var(--aureum-forest); font:600 11px/1.4 Inter, sans-serif; }
-.aureum-callback-form input { width:100%; min-width:0; height:46px; padding:0 14px; border:1px solid #D8D2C7; border-radius:14px; background:#fff; color:var(--aureum-forest); font:400 13px/1 Inter, sans-serif; }
-.aureum-callback-form input:focus { border-color:var(--aureum-sage); outline:2px solid rgba(118,135,116,.18); }
-.aureum-callback-form input:disabled { opacity:.55; cursor:not-allowed; background:#F3F1EC; }
-.aureum-callback-form input[aria-invalid="true"] { border-color:#A34C3D; }
 .contact-note { margin:10px 0 0; color:#77796F; font:400 10px/1.5 Inter, sans-serif; }
 .contact-note a { color:var(--aureum-emerald); text-decoration:underline; text-underline-offset:2px; }
 .contact-status { min-height:16px; margin:8px 0 0; color:#80633B; font:500 10px/1.45 Inter, sans-serif; }
