@@ -12,5 +12,5 @@
 .aureum-lead-result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .aureum-lead-result textarea { display: block; width: 100%; min-height: 160px; padding: 12px; border: 1px solid #cfc6b6; border-radius: 10px; background: #fff; color: #0a211b; font: 400 14px/1.6 Inter, sans-serif; }
 @media (max-width: 520px) {
-  .phone-input-group, .phone-input-group.has-other-code { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .phone-input-group { grid-template-columns: minmax(0, 152fr) minmax(0, 180fr); gap: 10px; }
 }

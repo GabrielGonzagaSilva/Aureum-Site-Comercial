@@ -6,13 +6,13 @@ const countries = {
   portugal: {
     name: 'Portugal', in: 'em Portugal', to: 'para Portugal', about: 'sobre Portugal', aboutEm: 'sobre *Portugal*', toEm: 'para *Portugal*', inEm: 'em *Portugal*', label: 'Em Portugal',
     cardAlt: 'Cidade do Porto e rio Douro, Portugal', heroAlt: 'Barco rabelo no rio Douro, no Porto', caption: 'Porto, Portugal', requestAlt: 'Paisagem de Coimbra com a bandeira de Portugal',
-    lead: 'Morar, estudar, trabalhar ou reunir a família em Portugal? A análise começa pelo seu objetivo e pela documentação disponível.',
+    lead: 'Morar, estudar, trabalhar ou reunir a família em Portugal?\nA análise começa pelo seu objetivo e pela documentação disponível.',
     overviewTitle: '*Portugal* exige\nmais do que escolher\numa categoria.',
     fronts: [
       ['casa', 'Residência', 'Projetos de mudança e permanência para pessoas e famílias com diferentes objetivos e contextos.'],
       ['mala', 'Trabalho e atividade profissional', 'Casos ligados a emprego, prestação de serviços, atividade independente ou outras formas de atuação profissional.'],
       ['estudante', 'Estudos', 'Percursos de estudo integrados a um projeto mais amplo de mobilidade internacional.'],
-      ['familia', 'Família e nacionalidade', 'Situações que envolvem vínculos familiares, dependentes ou temas de nacionalidade.'],
+      ['familia', 'Família e nacionalidade', 'Situações que envolvem vínculos familiares,\ndependentes ou temas de nacionalidade.'],
     ],
   },
   canada: {
@@ -114,14 +114,14 @@ const countries = {
 };
 
 const services = {
-  vistos: { name: 'Vistos', titleEm: 'Vistos', short: 'Para morar, trabalhar, estudar ou reunir a família no exterior.', alt: 'Assinatura de documentos em uma mesa' },
-  cidadania: { name: 'Cidadania', titleEm: 'Cidadania', short: 'Avaliação dos seus vínculos com o país e da sua história familiar.', alt: 'Bandeira da União Europeia hasteada' },
+  vistos: { name: 'Vistos', titleEm: 'Vistos', short: 'Para morar, trabalhar, estudar\nou reunir a família no exterior.', alt: 'Assinatura de documentos em uma mesa' },
+  cidadania: { name: 'Cidadania', titleEm: 'Cidadania', short: 'Avaliação dos seus vínculos\ncom o país e da sua história familiar.', alt: 'Bandeira da União Europeia hasteada' },
   'passaporte-e-documentos': { name: 'Passaporte e documentos', titleEm: 'Passaporte\ne *documentos*', short: 'Preparar, renovar ou organizar documentos para um projeto internacional.', alt: 'Duas mãos segurando passaportes',
     lead: 'Receba orientação para organizar passaporte e documentos de um projeto internacional. Diga qual documento você precisa preparar, renovar ou organizar e para qual finalidade.' },
   intercambio: { name: 'Intercâmbio', titleEm: '*Intercâmbio*', short: 'Documentação para estudar fora, conforme país, período e programa.', alt: 'Duas estudantes com beca e capelo comemorando a formatura',
-    lead: 'Planeje a documentação de um intercâmbio com orientação inicial. Compartilhe o país, o período previsto e o tipo de estudo ou programa que você tem em mente.' },
+    lead: 'Planeje a documentação de um intercâmbio com orientação inicial.\nCompartilhe o país, o período previsto\ne o tipo de estudo ou programa que você tem em mente.' },
   'viagens-internacionais': { name: 'Viagens internacionais', titleEm: 'Viagens *internacionais*', short: 'Preparativos de viagem conforme destino, período e motivo.', alt: 'Casal com malas caminhando em um aeroporto',
-    lead: 'Organize os preparativos de uma viagem internacional. Informe o destino, o período e o motivo da viagem para que a equipe entenda quais dúvidas você precisa esclarecer.' },
+    lead: 'Organize os preparativos de uma viagem internacional.\nInforme o destino, o período e o motivo da viagem para que a equipe entenda quais dúvidas você precisa esclarecer.' },
 };
 
 export default {
@@ -149,6 +149,9 @@ export default {
     knowService: 'Conhecer o serviço',
     seeAllDestinations: 'Ver os 9 destinos',
     showFewerDestinations: 'Mostrar menos destinos',
+    stepsMore: 'Ver as etapas em detalhe',
+    stepsLess: 'Ocultar detalhes das etapas',
+    openExplanation: 'Abrir explicação',
     whatsappFab: 'Falar com a Aureum pelo WhatsApp',
   },
   meta: {
@@ -161,7 +164,6 @@ export default {
     privacy: { title: 'Privacidade e proteção de dados | Aureum', description: 'Aviso de privacidade do site e dos formulários de contato da Aureum, em cinco idiomas.' },
   },
   home: {
-    heroLead: 'Orientação para pessoas e famílias que planejam morar, estudar, trabalhar ou viajar fora do Brasil.',
     heroTitle: 'Aureum — assessoria internacional',
     about: {
       eyebrow: '01 · Quem somos',
@@ -175,7 +177,7 @@ export default {
     approach: {
       eyebrow: '02 · Como atendemos',
       title: 'O que você pode esperar *da Aureum.*',
-      note: 'Para a primeira conversa, não é preciso reunir documentos. Basta contar para onde quer ir e o que pretende fazer lá.',
+      note: 'Para a primeira conversa, não é preciso reunir documentos.\nBasta contar para onde quer ir e o que pretende fazer lá.',
       items: [
         ['orientar', 'Orientação individual', 'Cada orientação parte do seu destino, do seu objetivo e da sua situação atual.'],
         ['documentos', 'Documentação', 'Indicamos quais documentos reunir e explicamos para que serve cada um.'],
@@ -188,12 +190,12 @@ export default {
     destinations: {
       eyebrow: '03 · Destinos',
       title: 'Cada país tem *regras próprias.*',
-      text: 'Exigências, instituições e prazos mudam de um país para outro. No exterior, orientamos estudos, trabalho, residência e família.',
+      text: 'Exigências, instituições e prazos mudam de um país para outro.\nNo exterior, orientamos estudos, trabalho, residência e família.',
     },
     services: {
       eyebrow: '04 · Serviços',
       title: 'Assessoria para *cada etapa* do seu projeto.',
-      text: 'Cinco frentes de serviço, do visto à viagem. Escolha uma para ver o que está incluído e como funciona.',
+      text: 'Cinco frentes de serviço, do visto à viagem.\nEscolha uma para ver o que está incluído e como funciona.',
       helpTitle: 'Ainda não sabe qual serviço é o seu?',
       helpText: 'Conte o seu objetivo e a equipe indica o serviço mais adequado.',
     },
@@ -202,9 +204,9 @@ export default {
       title: 'Como conduzimos *o seu caso.*',
       text: 'Você sabe o que acontece em cada etapa antes de avançar.',
       steps: [
-        ['Você conta\nseu objetivo', 'Você envia o pedido pelo formulário, sem documentos pessoais. A equipe responde com a orientação inicial.'],
+        ['Você conta\nseu objetivo', 'Você envia o pedido pelo formulário, sem documentos pessoais.\nA equipe responde com a orientação inicial.'],
         ['Analisamos\no seu contexto', 'A equipe avalia as informações e confirma quais etapas a assessoria pode incluir.'],
-        ['Você recebe\na proposta', 'A proposta descreve o escopo e o valor. Você decide se quer seguir.'],
+        ['Você recebe\na proposta', 'A proposta descreve o escopo e o valor.\nVocê decide se quer seguir.'],
         ['Conduzimos\no que foi contratado', 'Orientamos a documentação e acompanhamos cada atividade incluída no serviço.'],
         ['Você sabe\ncomo seguir', 'Ao encerrar o serviço, você recebe as orientações para os próximos passos do seu caso.'],
       ],
@@ -220,7 +222,7 @@ export default {
         ['AUTORIDADES', 'selo', 'Analisar e decidir', 'A decisão final sobre vistos e autorizações pertence exclusivamente às autoridades competentes.', ['Definição das regras e exigências.', 'Análise dos pedidos e da documentação.', 'Decisões e prazos de aprovação.']],
       ],
       limitsTitle: 'Expectativas alinhadas desde o início.',
-      limitsText: 'A Aureum não garante aprovação nem prazos de decisão. As exigências podem variar e mudar durante o processo.',
+      limitsText: 'A Aureum não garante aprovação nem prazos de decisão.\nAs exigências podem variar e mudar durante o processo.',
     },
     faq: {
       eyebrow: '07 · Dúvidas frequentes',
@@ -230,7 +232,7 @@ export default {
     nextStep: {
       eyebrow: 'Próximo passo',
       title: 'Vamos conversar\nsobre *o seu caso?*',
-      text: 'A primeira análise é sempre gratuita. Conte para onde quer ir e o que precisa resolver.',
+      text: 'A primeira análise é sempre gratuita.\nConte para onde quer ir e o que precisa resolver.',
       imageAlt: 'Ópera de Sydney vista da baía',
     },
     moment: {
@@ -248,7 +250,7 @@ export default {
     contact: {
       eyebrow: '09 · Contato',
       title: 'Conte-nos sobre\n*o seu projeto.*',
-      text: 'Diga para onde pretende ir e o que precisa resolver. A primeira análise é sempre gratuita.',
+      text: 'Diga para onde pretende ir e o que precisa resolver.\nA primeira análise é sempre gratuita.',
       howTitle: 'Como funciona o primeiro contato',
       howText: 'Você informa objetivo, destino e situação atual. O pedido chega direto à equipe Aureum, que responde pelo e-mail ou WhatsApp que você indicar.',
       points: [['documentos', 'Sem documentos nesta etapa'], ['acompanhar', 'Resposta da equipe Aureum'], ['orientar', 'Retorno por e-mail ou WhatsApp'], ['selo', 'Análise gratuita']],
@@ -257,15 +259,15 @@ export default {
   faq: {
     visaKind: ['Como sei qual visto devo solicitar?', 'A modalidade adequada depende do país de destino, do motivo da viagem e das circunstâncias do seu caso. A orientação inicial ajuda a identificar quais informações e requisitos precisam ser verificados.'],
     visaGuarantee: ['A Aureum garante a aprovação do visto?', 'Não. A decisão final sobre vistos e autorizações pertence exclusivamente às autoridades competentes. A Aureum orienta e acompanha o que está previsto na proposta.'],
-    visaDocs: ['Quais documentos vou precisar?', 'Os documentos variam conforme a modalidade e a situação individual. A primeira análise ajuda a identificar o que precisa ser verificado.'],
-    price: ['Quanto custa a assessoria?', 'A proposta descreve o escopo e o valor. Você decide se quer seguir.'],
+    visaDocs: ['Quais documentos vou precisar?', 'Os documentos variam conforme a modalidade e a situação individual.\nA primeira análise ajuda a identificar o que precisa ser verificado.'],
+    price: ['Quanto custa a assessoria?', 'A proposta descreve o escopo e o valor.\nVocê decide se quer seguir.'],
     firstFree: ['A primeira análise tem custo?', 'Não. A primeira análise é sempre gratuita. Depois dela, você recebe a proposta e decide se quer seguir.'],
-    time: ['Quanto tempo demora para conseguir um visto?', 'A Aureum não garante aprovação nem prazos de decisão. As exigências podem variar e mudar durante o processo.'],
+    time: ['Quanto tempo demora para conseguir um visto?', 'A Aureum não garante aprovação nem prazos de decisão.\nAs exigências podem variar e mudar durante o processo.'],
     abroad: ['Posso iniciar o atendimento estando fora do Brasil?', 'Sim. O formulário aceita telefones de qualquer país, e a equipe responde pelo e-mail ou WhatsApp que você indicar.'],
     after: ['O que acontece depois de compartilhar minhas informações?', 'A equipe avalia as informações e confirma quais etapas a assessoria pode incluir.'],
-    docs: ['Quais documentos preciso reunir?', 'Os documentos variam conforme a modalidade e a situação individual. A primeira análise ajuda a identificar o que precisa ser verificado.'],
-    guarantee: ['A Aureum garante aprovação?', 'Requisitos e documentos dependem do procedimento. Prazos e decisões finais pertencem às autoridades, e a Aureum não garante aprovação.'],
-    citizenRight: ['Como sei se tenho direito à cidadania?', 'Depende dos seus vínculos com o país e das regras aplicáveis ao seu caso. A primeira análise ajuda a identificar o que precisa ser verificado.'],
+    docs: ['Quais documentos preciso reunir?', 'Os documentos variam conforme a modalidade e a situação individual.\nA primeira análise ajuda a identificar o que precisa ser verificado.'],
+    guarantee: ['A Aureum garante aprovação?', 'Requisitos e documentos dependem do procedimento.\nPrazos e decisões finais pertencem às autoridades, e a Aureum não garante aprovação.'],
+    citizenRight: ['Como sei se tenho direito à cidadania?', 'Depende dos seus vínculos com o país e das regras aplicáveis ao seu caso.\nA primeira análise ajuda a identificar o que precisa ser verificado.'],
     citizenGuarantee: ['A Aureum garante o reconhecimento da cidadania?', 'Não. A decisão final sobre cidadania e nacionalidade pertence exclusivamente às autoridades competentes. A Aureum orienta e acompanha o que está previsto na proposta.'],
     citizenDocs: ['Preciso ter os documentos da família para começar?', 'Não. Conte o que você já sabe e o que já reuniu. A análise indica quais certidões e registros precisam ser verificados. No primeiro contato, não envie documentos pessoais.'],
   },
@@ -284,25 +286,25 @@ export default {
     fronts: {
       eyebrow: 'Frentes de orientação',
       title: (c) => `Como podemos orientar ${c.inEm}`,
-      text: 'Cada situação exige análise individual. A disponibilidade e o escopo de atendimento serão confirmados antes da contratação.',
+      text: 'Cada situação exige análise individual.\nA disponibilidade e o escopo de atendimento serão confirmados antes da contratação.',
     },
     how: {
       eyebrow: 'Como funciona',
       title: 'Do primeiro contato *à proposta.*',
       text: 'Três passos antes de qualquer contratação. Você só segue se a proposta fizer sentido para você.',
       steps: [
-        ['Você conta seu objetivo', 'Você envia o pedido pelo formulário, sem documentos pessoais.'],
+        ['Você conta\nseu objetivo', 'Você envia o pedido pelo formulário, sem documentos pessoais.'],
         ['Análise gratuita', 'A equipe avalia o seu caso e confirma quais etapas a assessoria pode incluir.'],
-        ['Você recebe a proposta', 'A proposta descreve o escopo e o valor. Você decide se quer seguir.'],
+        ['Você recebe\na proposta', 'A proposta descreve o escopo e o valor.\nVocê decide se quer seguir.'],
       ],
       limitsTitle: 'Expectativas alinhadas desde o início.',
-      limitsText: 'Requisitos e documentos dependem do procedimento. Prazos e decisões finais pertencem às autoridades, e a Aureum não garante aprovação.',
+      limitsText: 'Requisitos e documentos dependem do procedimento.\nPrazos e decisões finais pertencem às autoridades, e a Aureum não garante aprovação.',
     },
     faq: { eyebrow: 'Perguntas frequentes', title: (c) => `Dúvidas\n${c.aboutEm}`, more: 'Não encontrou o que procurava?' },
     request: {
       eyebrow: 'Análise gratuita',
       title: (c) => `Precisa de orientação\n${c.toEm}?`,
-      text: 'Conte seu objetivo e sua situação atual. A equipe responde com a orientação inicial.',
+      text: 'Conte seu objetivo e sua situação atual.\nA equipe responde com a orientação inicial.',
       points: [['documentos', 'Sem documentos pessoais no primeiro contato.'], ['acompanhar', 'A equipe responde com a orientação inicial.'], ['orientar', 'Você decide se quer seguir depois da proposta.']],
       formTitle: (c) => `Solicitar análise ${c.to}`,
     },
@@ -311,11 +313,11 @@ export default {
   },
   servicePages: {
     vistos: {
-      lead: 'Orientação inicial sobre vistos para morar, trabalhar, estudar ou reunir a família. Conte o destino, o motivo da viagem e a etapa em que você está.',
+      lead: 'Orientação inicial sobre vistos para morar,\ntrabalhar, estudar ou reunir a família.\nConte o destino, o motivo da viagem e a etapa em que você está.',
       secondary: 'Ver destinos atendidos',
       highlight: ['Destinos atendidos', '9 países'],
       overviewTitle: 'O visto certo\ndepende *do seu caso.*',
-      overviewText: 'A modalidade adequada depende do país de destino, do motivo da viagem e da etapa em que você está. A análise começa por esses pontos.',
+      overviewText: 'A modalidade adequada depende do país de destino, do motivo da viagem e da etapa em que você está.\nA análise começa por esses pontos.',
       aspects: [
         ['localizacao', 'Destino', 'Para qual país você pretende ir e por quanto tempo.'],
         ['rota', 'Motivo', 'Morar, trabalhar, estudar ou reunir a família.'],
@@ -331,7 +333,7 @@ export default {
       formTitle: 'Solicitar análise sobre vistos',
     },
     cidadania: {
-      lead: 'Avaliação inicial de possibilidades de cidadania e nacionalidade, conforme os seus vínculos com o país e as regras aplicáveis ao seu caso.',
+      lead: 'Avaliação inicial de possibilidades de cidadania e nacionalidade, conforme os seus vínculos\ncom o país e as regras aplicáveis ao seu caso.',
       secondary: 'Ver situações avaliadas',
       highlight: ['Ponto de partida', 'Seus vínculos com o país'],
       overviewTitle: 'A cidadania começa\n*pela sua história.*',
@@ -347,7 +349,7 @@ export default {
       situationsText: 'A análise identifica em qual situação o seu caso se encaixa e quais regras precisam ser verificadas.',
       situations: [
         ['registro', 'Por descendência', 'Quando pais, avós ou outros antepassados têm ligação com o país e essa origem pode ser comprovada por registros.'],
-        ['familia', 'Família e nacionalidade', 'Situações que envolvem vínculos familiares, dependentes ou temas de nacionalidade.'],
+        ['familia', 'Família e nacionalidade', 'Situações que envolvem vínculos familiares,\ndependentes ou temas de nacionalidade.'],
         ['ponte', 'Outros vínculos', 'Quando a sua ligação com o país vem de outra situação. A análise verifica as regras que se aplicam a ela.'],
       ],
       situationsNote: 'Não sabe em qual situação o seu caso se encaixa? A primeira análise ajuda a identificar.',
@@ -356,7 +358,7 @@ export default {
       faq: ['citizenRight', 'citizenGuarantee', 'citizenDocs', 'firstFree'],
       faqTitle: 'Dúvidas\nsobre *cidadania*',
       requestTitle: 'Precisa de orientação\nsobre *cidadania?*',
-      requestText: 'Conte os seus vínculos com o país e o que já reuniu sobre a história da família. A equipe responde com a orientação inicial.',
+      requestText: 'Conte os seus vínculos com o país\ne o que já reuniu sobre a história da família.\nA equipe responde com a orientação inicial.',
       formTitle: 'Solicitar análise sobre cidadania',
       countryLabel: 'País da cidadania',
       countryEmpty: 'Ainda não sei',
@@ -401,13 +403,13 @@ export default {
   footer: {
     eyebrow: 'Próximo passo',
     title: 'Conte o seu objetivo.\n*A primeira análise é gratuita.*',
-    about: 'Orientação para pessoas e famílias que planejam morar, estudar, trabalhar ou viajar fora do Brasil.',
+    about: 'Orientação para pessoas e famílias que planejam\nmorar, estudar, trabalhar ou viajar fora do Brasil.',
     instagram: 'Instagram da Aureum',
     columns: { destinos: 'Destinos', servicos: 'Serviços', aureum: 'Aureum', atendimento: 'Atendimento' },
     links: { sobre: 'Sobre', como: 'Como funciona', duvidas: 'Dúvidas frequentes', analise: 'Solicitar análise', primeiro: 'Primeiro contato' },
     rights: '© 2026 Aureum. Todos os direitos reservados.',
     privacy: 'Política de privacidade',
-    disclaimer: 'A disponibilidade dos serviços, países atendidos e condições comerciais exige confirmação antes da contratação. A análise e os prazos dependem das autoridades competentes.',
+    disclaimer: 'A disponibilidade dos serviços, países atendidos e condições comerciais exige confirmação antes da contratação.\nA análise e os prazos dependem das autoridades competentes.',
   },
   privacy: {
     eyebrow: 'Privacidade',

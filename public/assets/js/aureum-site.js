@@ -155,6 +155,24 @@
     });
   });
 
+  /* ---------- mobile disclosures (roles, first-contact details, method steps) ---------- */
+  doc.querySelectorAll('[data-disclosure-toggle]').forEach(function (button) {
+    var item = button.closest('[data-disclosure]');
+    button.addEventListener('click', function () {
+      var open = item.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+  doc.querySelectorAll('[data-steps-toggle]').forEach(function (button) {
+    var list = doc.getElementById(button.getAttribute('aria-controls'));
+    if (!list) return;
+    button.addEventListener('click', function () {
+      var expanded = list.classList.toggle('is-expanded');
+      button.setAttribute('aria-expanded', String(expanded));
+      button.querySelector('span').textContent = expanded ? button.dataset.labelLess : button.dataset.labelMore;
+    });
+  });
+
   /* ---------- objective hand-off to the lead forms ---------- */
   function setObjective(form, objective) {
     if (!form || !objective) return;

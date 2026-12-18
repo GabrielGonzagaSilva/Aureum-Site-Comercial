@@ -49,8 +49,8 @@ export function rich(text, { breaks = true } = {}) {
   html = breaks ? html.replace(/\n/g, ' <br class="br-wide">') : html.replace(/\n/g, ' ');
   return html;
 }
-export const plain = (text) => escapeHtml(String(text ?? '').replace(/\*/g, '').replace(/\s*\n\s*/g, ' '));
-const attr = (value) => escapeHtml(value);
+export const plain = (text) => escapeHtml(String(text ?? '').replace(/\*/g, '')).replace(/\s*\n\s*/g, ' <br class="br-wide">');
+const attr = (value) => escapeHtml(String(value ?? '').replace(/\*/g, '').replace(/\s*\n\s*/g, ' '));
 
 export const homePath = (code) => (code === 'pt' ? '/' : `/${code}/`);
 export const destinationPath = (code, slug) => `${homePath(code)}destinos/${slug}/`;
@@ -186,7 +186,7 @@ ${button(ctaHref, t.ui.cta, 'light')}
 <div class="site-footer__brand"><img src="/assets/brand/logo-reduzida-bege.svg" alt="Aureum — assessoria internacional" width="200" height="49" loading="lazy"><p>${plain(f.about)}</p><a class="f-social-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="${attr(f.instagram)}">${icon('instagram')}</a></div>
 <div class="site-footer__col site-footer__col--destinations"><p class="eyebrow">${escapeHtml(f.columns.destinos)}</p><div class="site-footer__lists">${list(firstDestinations)}${list(otherDestinations)}</div></div>
 <div class="site-footer__col"><p class="eyebrow">${escapeHtml(f.columns.servicos)}</p>${list(SERVICE_SLUGS.map((s) => [servicePath(code, s), t.services[s].name]))}</div>
-<div class="site-footer__col"><p class="eyebrow">${escapeHtml(f.columns.aureum)}</p>${list([[anchor('sobre'), f.links.sobre], [anchor('como-funciona'), f.links.como], [anchor('duvidas'), f.links.duvidas]])}<p class="eyebrow">${escapeHtml(f.columns.atendimento)}</p>${list([[ctaHref, f.links.analise], [anchor('primeiro-contato'), f.links.primeiro]])}</div>
+<div class="site-footer__col site-footer__col--institutional"><div class="site-footer__group"><p class="eyebrow">${escapeHtml(f.columns.aureum)}</p>${list([[anchor('sobre'), f.links.sobre], [anchor('como-funciona'), f.links.como], [anchor('duvidas'), f.links.duvidas]])}</div><div class="site-footer__group"><p class="eyebrow">${escapeHtml(f.columns.atendimento)}</p>${list([[ctaHref, f.links.analise], [anchor('primeiro-contato'), f.links.primeiro]])}</div></div>
 </div>
 <div class="site-footer__legal"><p>${escapeHtml(f.rights)}</p><a href="${PRIVACY_PATH}">${escapeHtml(f.privacy)}</a></div>
 <p class="site-footer__disclaimer">${plain(f.disclaimer)}</p>
@@ -371,11 +371,11 @@ function homePage(ctx) {
   const destCards = COUNTRY_SLUGS.map((slug) => destinationCard(ctx, slug)).join('');
   const serviceList = SERVICE_SLUGS.map((slug, i) => {
     const s = t.services[slug];
-    return `<li><a class="service-item${i === 0 ? ' is-active' : ''}" href="${servicePath(code, slug)}" data-service-preview="${slug}"><span class="service-item__body"><span class="service-item__name">${escapeHtml(s.name)}</span><span class="service-item__text">${plain(s.short)}</span></span><span class="round-arrow round-arrow--gold">${arrow()}</span></a></li>`;
+    return `<li><a class="service-item${i === 0 ? ' is-active' : ''}" href="${servicePath(code, slug)}" data-service-preview="${slug}"><span class="service-item__thumb" aria-hidden="true">${servicePhoto(slug, { sizes: '72px' })}</span><span class="service-item__body"><span class="service-item__name">${escapeHtml(s.name)}</span><span class="service-item__text">${plain(String(s.short).replace(/\n/g, ' '))}</span></span><span class="round-arrow round-arrow--gold">${arrow()}</span></a></li>`;
   }).join('');
   const servicePhotos = SERVICE_SLUGS.map((slug, i) => `<div class="service-photo${i === 0 ? ' is-active' : ''}" data-service-photo="${slug}">${servicePhoto(slug, { alt: t.services[slug].alt, sizes: '(min-width: 1024px) 520px, 100vw' })}</div>`).join('');
   const steps = h.method.steps.map(([title, text], i) => `<li class="step"><span class="step__number">${String(i + 1).padStart(2, '0')}</span><h3 class="step__title">${rich(title)}</h3><p>${plain(text)}</p></li>`).join('');
-  const roles = h.roles.items.map(([who, ic, title, text, bullets]) => `<li class="role"><div class="role__head"><p class="eyebrow">${escapeHtml(who)}</p>${icon(ic, 'i i--role')}</div><h3>${escapeHtml(title)}</h3><p>${plain(text)}</p><ul class="dash-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul></li>`).join('');
+  const roles = h.roles.items.map(([who, ic, title, text, bullets], i) => `<li class="role" data-disclosure><button class="role__toggle" type="button" aria-expanded="false" aria-controls="role-${i + 1}" data-disclosure-toggle><span class="eyebrow">${escapeHtml(who)}</span><span class="role__toggle-title">${escapeHtml(title)}</span><span class="sr-only">${escapeHtml(t.ui.openExplanation)}</span>${arrow()}</button><div class="role__head"><p class="eyebrow">${escapeHtml(who)}</p>${icon(ic, 'i i--role')}</div><h3>${escapeHtml(title)}</h3><div class="role__body" id="role-${i + 1}"><p>${plain(text)}</p><ul class="dash-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul></div></li>`).join('');
   const moments = h.moment.items.map(([tag, ic, title, text, message]) => `<li class="moment"><div class="moment__head"><p class="eyebrow">${escapeHtml(tag)}</p>${icon(ic, 'i i--role')}</div><h3>${escapeHtml(title)}</h3><p>${plain(text)}</p><button class="text-link" type="button" data-whatsapp data-message="${attr(message)}"><span>${escapeHtml(h.moment.link)}</span>${arrow()}</button></li>`).join('');
   const approach = h.approach.items.map(([ic, title, text]) => `<li class="promise">${icon(ic, 'i i--promise')}<h3>${escapeHtml(title)}</h3><p>${plain(text)}</p></li>`).join('');
 
@@ -384,8 +384,6 @@ function homePage(ctx) {
 <div class="hero__veil" aria-hidden="true"></div>
 <div class="hero__center">
 <h1 class="hero__brand" id="hero-title"><img src="/assets/brand/aureum-motion-branco.svg" alt="${attr(h.heroTitle)}" width="395" height="271" fetchpriority="high"></h1>
-<p class="hero__lead">${plain(h.heroLead)}</p>
-${button('#contato', t.ui.cta, 'light')}
 </div>
 <a class="hero__scroll" href="#sobre"><span>${escapeHtml(t.ui.scroll)}</span>${icon('chevron', 'i i--chevron')}</a>
 </section>
@@ -433,7 +431,8 @@ ${sectionHead({ eyebrow: h.services.eyebrow, title: h.services.title, text: h.se
 <section class="section section--forest section--map method" id="como-funciona" aria-labelledby="como-funciona-title">
 <div class="container">
 ${sectionHead({ eyebrow: h.method.eyebrow, title: h.method.title, text: h.method.text, id: 'como-funciona-title' })}
-<ol class="steps steps--5">${steps}</ol>
+<ol class="steps steps--5" id="etapas-detalhe">${steps}</ol>
+<button class="btn btn--outline-light steps__toggle" type="button" aria-expanded="false" aria-controls="etapas-detalhe" data-steps-toggle data-label-more="${attr(t.ui.stepsMore)}" data-label-less="${attr(t.ui.stepsLess)}"><span>${escapeHtml(t.ui.stepsMore)}</span></button>
 <div class="method__cta"><p>${escapeHtml(h.method.free)}</p>${button('#contato', t.ui.cta, 'light')}</div>
 </div>
 </section>
@@ -470,8 +469,12 @@ ${sectionHead({ eyebrow: h.moment.eyebrow, title: h.moment.title, text: h.moment
 <div class="contact__intro" id="primeiro-contato">
 ${eyebrow(h.contact.eyebrow)}<h2 class="section-title" id="contato-title">${rich(h.contact.title)}</h2><p class="section-text">${plain(h.contact.text)}</p>
 <hr class="rule rule--bronze">
-<h3 class="contact__how">${escapeHtml(h.contact.howTitle)}</h3><p>${plain(h.contact.howText)}</p>
-${infoPoints(h.contact.points, 'light')}
+<div class="contact__how-wrap" data-disclosure>
+<button class="contact__how-toggle" type="button" aria-expanded="false" aria-controls="contato-como-funciona" data-disclosure-toggle><span>${escapeHtml(h.contact.howTitle)}</span>${arrow()}</button>
+<h3 class="contact__how">${escapeHtml(h.contact.howTitle)}</h3>
+<div class="contact__how-body" id="contato-como-funciona"><p>${plain(h.contact.howText)}</p>
+${infoPoints(h.contact.points, 'light')}</div>
+</div>
 </div>
 ${leadForm(ctx, { id: 'lead-main' })}
 </div>
@@ -566,7 +569,7 @@ function shortServicePage(ctx, slug) {
   const body = `<section class="section section--forest section--map service-hero" aria-labelledby="page-title">
 <div class="container service-hero__grid">
 <div class="service-hero__content">
-<nav class="breadcrumb breadcrumb--compact" aria-label="${attr(t.ui.breadcrumb)}"><ol><li><a href="${ctx.home}">${escapeHtml(t.ui.nav.inicio)}</a></li><li><a href="${ctx.home}#servicos">${escapeHtml(sh.eyebrow)}</a></li><li aria-current="page">${escapeHtml(s.name)}</li></ol></nav>
+<p class="eyebrow">${escapeHtml(sh.eyebrow)}</p>
 <h1 class="service-hero__title" id="page-title">${rich(s.titleEm)}</h1>
 <p class="hero__lead">${plain(s.lead)}</p>
 <p class="quote-note">${plain(sh.scope)}</p>

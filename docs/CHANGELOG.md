@@ -1,5 +1,14 @@
 # Changelog — Aureum Site Comercial
 
+## 2026-12-18 — Capa só com a marca animada e ajuste fino ao Figma
+
+- Capa da home volta a mostrar apenas a marca animada sobre o vídeo desfocado (blur de 2,5 px com leve escala, como no site anterior). Removidos a frase e o botão adicionados em 17/12; no Figma, a capa desktop e mobile foi atualizada igual.
+- Desktop medido contra o Figma (posição, tamanho, entrelinha e espaçamento de cada texto): eyebrows 13/20 com espaçamento 0,16em; títulos de seção 48/56 com −0,02em; título "Quem somos" 50 px; páginas internas com seções de 68 px e 32 px entre cabeçalho e conteúdo; textos de apoio 17 px; títulos de hero 78/90 e 62/70; cards de frentes, situações e momentos com as alturas do Figma; rodapé com o botão alinhado à base da chamada.
+- Quebras de linha do Figma aplicadas aos parágrafos em telas a partir de 1024 px (nos outros idiomas, quando caem entre frases). Metadados e atributos continuam em uma linha.
+- Página curta de serviço usa o eyebrow "Serviços" do Figma em vez da trilha de navegação.
+- Celular refeito pelo quadro "Home mobile" do Figma: margens de 24 px, seções de 44 px, títulos 32/38, botões de 50 px; "Quem somos" com foto depois do texto; pontos de atendimento, serviços (com miniatura), etapas, responsabilidades e momentos em lista; etapas e responsabilidades abrem sob demanda; formulário em largura total com DDD ao lado do código do país; rodapé em blocos separados por filetes.
+- Testes de navegador novos para a capa e para os blocos que abrem sob demanda no celular.
+
 ## 2026-12-17 — Novo design do Figma em cinco idiomas
 
 - Site refeito a partir do Figma "AUREUM INSTAGRAM" › Site / páginas atualizadas / GPT: início com 11 seções, 9 páginas de destino, páginas completas de Vistos e Cidadania e páginas curtas de Passaporte e documentos, Intercâmbio e Viagens internacionais.

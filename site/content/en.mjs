@@ -5,7 +5,7 @@ const countries = {
   portugal: {
     name: 'Portugal', in: 'in Portugal', to: 'for Portugal', about: 'about Portugal', aboutEm: 'about *Portugal*', toEm: 'for *Portugal*', inEm: 'in *Portugal*', label: 'In Portugal',
     cardAlt: 'Porto and the Douro River, Portugal', heroAlt: 'Rabelo boat on the Douro River in Porto', caption: 'Porto, Portugal', requestAlt: 'Coimbra skyline with the Portuguese flag',
-    lead: 'Planning to live, study, work or reunite with family in Portugal? The assessment starts with your goal and the documents you already have.',
+    lead: 'Planning to live, study, work or reunite with family in Portugal?\nThe assessment starts with your goal and the documents you already have.',
     overviewTitle: '*Portugal* takes more\nthan choosing\na category.',
     fronts: [
       ['casa', 'Residence', 'Relocation and long-term stay plans for individuals and families with different goals and circumstances.'],
@@ -120,7 +120,7 @@ const services = {
   intercambio: { name: 'Study abroad', titleEm: 'Study *abroad*', short: 'Paperwork for studying abroad, by country, period and programme.', alt: 'Two graduates in caps and gowns celebrating',
     lead: 'Plan the paperwork for studying abroad with initial guidance. Share the country, the expected period and the type of study or programme you have in mind.' },
   'viagens-internacionais': { name: 'International travel', titleEm: 'International *travel*', short: 'Travel preparations by destination, period and purpose.', alt: 'Couple with suitcases walking through an airport',
-    lead: 'Get organised for an international trip. Tell us the destination, the dates and the purpose of your trip so our team understands which questions you need to clarify.' },
+    lead: 'Get organised for an international trip.\nTell us the destination, the dates and the purpose of your trip so our team understands which questions you need to clarify.' },
 };
 
 export default {
@@ -148,6 +148,9 @@ export default {
     knowService: 'Explore service',
     seeAllDestinations: 'See all 9 destinations',
     showFewerDestinations: 'Show fewer destinations',
+    stepsMore: 'See the steps in detail',
+    stepsLess: 'Hide step details',
+    openExplanation: 'Open explanation',
     whatsappFab: 'Talk to Aureum on WhatsApp',
   },
   meta: {
@@ -160,7 +163,6 @@ export default {
     privacy: { title: 'Privacy and data protection | Aureum', description: 'Privacy notice for the Aureum website and contact forms, in five languages.' },
   },
   home: {
-    heroLead: 'Guidance for individuals and families planning to live, study, work or travel outside Brazil.',
     heroTitle: 'Aureum — international advisory',
     about: {
       eyebrow: '01 · About us',
@@ -174,7 +176,7 @@ export default {
     approach: {
       eyebrow: '02 · Our approach',
       title: 'What you can expect *from Aureum.*',
-      note: 'You don’t need to gather documents for the first conversation. Just tell us where you want to go and what you plan to do there.',
+      note: 'You don’t need to gather documents for the first conversation.\nJust tell us where you want to go and what you plan to do there.',
       items: [
         ['orientar', 'Individual guidance', 'Every recommendation starts from your destination, your goal and your current situation.'],
         ['documentos', 'Documents', 'We tell you which documents to gather and explain what each one is for.'],
@@ -187,12 +189,12 @@ export default {
     destinations: {
       eyebrow: '03 · Destinations',
       title: 'Every country has *its own rules.*',
-      text: 'Requirements, institutions and timelines vary from country to country. Abroad, we guide studies, work, residence and family plans.',
+      text: 'Requirements, institutions and timelines vary from country to country.\nAbroad, we guide studies, work, residence and family plans.',
     },
     services: {
       eyebrow: '04 · Services',
       title: 'Advisory for *every stage* of your plans.',
-      text: 'Five service areas, from visas to travel. Choose one to see what is included and how it works.',
+      text: 'Five service areas, from visas to travel.\nChoose one to see what is included and how it works.',
       helpTitle: 'Not sure which service is right for you?',
       helpText: 'Tell us your goal and our team will point you to the most suitable service.',
     },
@@ -201,9 +203,9 @@ export default {
       title: 'How we handle *your case.*',
       text: 'You know what happens at each stage before moving forward.',
       steps: [
-        ['You tell us\nyour goal', 'You send your request through the form, without personal documents. Our team replies with initial guidance.'],
+        ['You tell us\nyour goal', 'You send your request through the form, without personal documents.\nOur team replies with initial guidance.'],
         ['We review\nyour situation', 'Our team assesses the information and confirms which stages the service can cover.'],
-        ['You receive\nthe proposal', 'The proposal sets out the scope and the fee. You decide whether to go ahead.'],
+        ['You receive\nthe proposal', 'The proposal sets out the scope and the fee.\nYou decide whether to go ahead.'],
         ['We deliver\nwhat was agreed', 'We guide your documents and follow every activity included in the service.'],
         ['You know\nwhat comes next', 'When the service ends, you receive guidance on the next steps of your case.'],
       ],
@@ -219,7 +221,7 @@ export default {
         ['AUTHORITIES', 'selo', 'Assess and decide', 'The final decision on visas and permits rests solely with the competent authorities.', ['Setting the rules and requirements.', 'Assessing applications and documents.', 'Approval decisions and timelines.']],
       ],
       limitsTitle: 'Expectations aligned from the start.',
-      limitsText: 'Aureum does not guarantee approval or decision timelines. Requirements may vary and change during the process.',
+      limitsText: 'Aureum does not guarantee approval or decision timelines.\nRequirements may vary and change during the process.',
     },
     faq: {
       eyebrow: '07 · FAQ',
@@ -229,7 +231,7 @@ export default {
     nextStep: {
       eyebrow: 'Next step',
       title: 'Shall we talk\nabout *your case?*',
-      text: 'The initial assessment is always free. Tell us where you want to go and what you need to sort out.',
+      text: 'The initial assessment is always free.\nTell us where you want to go and what you need to sort out.',
       imageAlt: 'Sydney Opera House seen from the harbour',
     },
     moment: {
@@ -247,7 +249,7 @@ export default {
     contact: {
       eyebrow: '09 · Contact',
       title: 'Tell us about\n*your plans.*',
-      text: 'Tell us where you plan to go and what you need to sort out. The initial assessment is always free.',
+      text: 'Tell us where you plan to go and what you need to sort out.\nThe initial assessment is always free.',
       howTitle: 'How the first contact works',
       howText: 'You share your goal, destination and current situation. Your request goes straight to the Aureum team, who will reply by the email or WhatsApp you provide.',
       points: [['documentos', 'No documents at this stage'], ['acompanhar', 'A reply from the Aureum team'], ['orientar', 'Answer by email or WhatsApp'], ['selo', 'Free assessment']],
@@ -256,15 +258,15 @@ export default {
   faq: {
     visaKind: ['How do I know which visa to apply for?', 'The right category depends on the destination country, the purpose of your trip and the circumstances of your case. The initial guidance helps identify which information and requirements need to be checked.'],
     visaGuarantee: ['Does Aureum guarantee visa approval?', 'No. The final decision on visas and permits rests solely with the competent authorities. Aureum guides and follows up on what is set out in the proposal.'],
-    visaDocs: ['Which documents will I need?', 'Documents vary according to the category and your individual situation. The initial assessment helps identify what needs to be checked.'],
-    price: ['How much does the service cost?', 'The proposal sets out the scope and the fee. You decide whether to go ahead.'],
+    visaDocs: ['Which documents will I need?', 'Documents vary according to the category and your individual situation.\nThe initial assessment helps identify what needs to be checked.'],
+    price: ['How much does the service cost?', 'The proposal sets out the scope and the fee.\nYou decide whether to go ahead.'],
     firstFree: ['Is there a charge for the initial assessment?', 'No. The initial assessment is always free. After it, you receive a proposal and decide whether to go ahead.'],
-    time: ['How long does it take to get a visa?', 'Aureum does not guarantee approval or decision timelines. Requirements may vary and change during the process.'],
+    time: ['How long does it take to get a visa?', 'Aureum does not guarantee approval or decision timelines.\nRequirements may vary and change during the process.'],
     abroad: ['Can I start while living outside Brazil?', 'Yes. The form accepts phone numbers from any country, and our team replies by the email or WhatsApp you provide.'],
     after: ['What happens after I share my information?', 'Our team reviews the information and confirms which stages the service can cover.'],
-    docs: ['Which documents should I gather?', 'Documents vary according to the category and your individual situation. The initial assessment helps identify what needs to be checked.'],
-    guarantee: ['Does Aureum guarantee approval?', 'Requirements and documents depend on the procedure. Timelines and final decisions rest with the authorities, and Aureum does not guarantee approval.'],
-    citizenRight: ['How do I know if I’m eligible for citizenship?', 'It depends on your ties to the country and the rules that apply to your case. The initial assessment helps identify what needs to be checked.'],
+    docs: ['Which documents should I gather?', 'Documents vary according to the category and your individual situation.\nThe initial assessment helps identify what needs to be checked.'],
+    guarantee: ['Does Aureum guarantee approval?', 'Requirements and documents depend on the procedure.\nTimelines and final decisions rest with the authorities, and Aureum does not guarantee approval.'],
+    citizenRight: ['How do I know if I’m eligible for citizenship?', 'It depends on your ties to the country and the rules that apply to your case.\nThe initial assessment helps identify what needs to be checked.'],
     citizenGuarantee: ['Does Aureum guarantee that citizenship will be recognised?', 'No. The final decision on citizenship and nationality rests solely with the competent authorities. Aureum guides and follows up on what is set out in the proposal.'],
     citizenDocs: ['Do I need my family’s documents to get started?', 'No. Tell us what you already know and what you have gathered. The assessment shows which certificates and records need to be checked. Please don’t send personal documents in your first message.'],
   },
@@ -283,7 +285,7 @@ export default {
     fronts: {
       eyebrow: 'Areas of guidance',
       title: (c) => `How we can help ${c.inEm}`,
-      text: 'Every situation requires an individual assessment. Availability and scope are confirmed before you hire us.',
+      text: 'Every situation requires an individual assessment.\nAvailability and scope are confirmed before you hire us.',
     },
     how: {
       eyebrow: 'How it works',
@@ -292,16 +294,16 @@ export default {
       steps: [
         ['You tell us your goal', 'You send your request through the form, without personal documents.'],
         ['Free assessment', 'Our team reviews your case and confirms which stages the service can cover.'],
-        ['You receive the proposal', 'The proposal sets out the scope and the fee. You decide whether to go ahead.'],
+        ['You receive the proposal', 'The proposal sets out the scope and the fee.\nYou decide whether to go ahead.'],
       ],
       limitsTitle: 'Expectations aligned from the start.',
-      limitsText: 'Requirements and documents depend on the procedure. Timelines and final decisions rest with the authorities, and Aureum does not guarantee approval.',
+      limitsText: 'Requirements and documents depend on the procedure.\nTimelines and final decisions rest with the authorities, and Aureum does not guarantee approval.',
     },
     faq: { eyebrow: 'FAQ', title: (c) => `Questions\n${c.aboutEm}`, more: 'Didn’t find what you were looking for?' },
     request: {
       eyebrow: 'Free assessment',
       title: (c) => `Need guidance\n${c.toEm}?`,
-      text: 'Tell us your goal and your current situation. Our team replies with initial guidance.',
+      text: 'Tell us your goal and your current situation.\nOur team replies with initial guidance.',
       points: [['documentos', 'No personal documents in the first contact.'], ['acompanhar', 'Our team replies with initial guidance.'], ['orientar', 'You decide whether to go ahead after the proposal.']],
       formTitle: (c) => `Request an assessment ${c.to}`,
     },
@@ -314,7 +316,7 @@ export default {
       secondary: 'See destinations',
       highlight: ['Destinations', '9 countries'],
       overviewTitle: 'The right visa\ndepends *on your case.*',
-      overviewText: 'The right category depends on the destination country, the purpose of your trip and the stage you are at. The assessment starts with these points.',
+      overviewText: 'The right category depends on the destination country, the purpose of your trip and the stage you are at.\nThe assessment starts with these points.',
       aspects: [
         ['localizacao', 'Destination', 'Which country you plan to go to and for how long.'],
         ['rota', 'Purpose', 'Living, working, studying or joining family.'],
@@ -406,7 +408,7 @@ export default {
     links: { sobre: 'About', como: 'How it works', duvidas: 'FAQ', analise: 'Request an assessment', primeiro: 'First contact' },
     rights: '© 2026 Aureum. All rights reserved.',
     privacy: 'Privacy policy',
-    disclaimer: 'Service availability, destinations and commercial terms must be confirmed before hiring. Assessments and timelines depend on the competent authorities.',
+    disclaimer: 'Service availability, destinations and commercial terms must be confirmed before hiring.\nAssessments and timelines depend on the competent authorities.',
   },
   privacy: {
     eyebrow: 'Privacy',

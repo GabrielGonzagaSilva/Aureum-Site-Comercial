@@ -101,6 +101,33 @@ test('FAQ items expand and collapse', async ({ page }) => {
   await expect(item.locator('p')).toBeVisible();
 });
 
+test('home hero shows only the animated logo over the blurred video', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('.hero--home');
+  await expect(hero.locator('.hero__brand img')).toBeVisible();
+  await expect(hero.locator('.btn, .hero__lead')).toHaveCount(0);
+  const filter = await hero.locator('.hero__video').evaluate((video) => getComputedStyle(video).filter);
+  expect(filter).toContain('blur');
+});
+
+test('phone layout: roles, method steps and first-contact details open on demand', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout only');
+  await page.goto('/');
+  const role = page.locator('.role').first();
+  await expect(role.locator('.role__body')).toBeHidden();
+  await role.locator('.role__toggle').click();
+  await expect(role.locator('.role__toggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(role.locator('.role__body')).toBeVisible();
+  const steps = page.locator('#etapas-detalhe');
+  await expect(steps.locator('.step p').first()).toBeHidden();
+  await page.locator('[data-steps-toggle]').click();
+  await expect(steps.locator('.step p').first()).toBeVisible();
+  const how = page.locator('.contact__how-toggle');
+  await how.click();
+  await expect(how).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#contato-como-funciona')).toBeVisible();
+});
+
 test('contact form validates and never reports success while intake is disabled', async ({ page }) => {
   await page.goto('/#contato');
   const form = page.locator('#lead-main');

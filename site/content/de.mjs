@@ -5,7 +5,7 @@ const countries = {
   portugal: {
     name: 'Portugal', in: 'in Portugal', to: 'für Portugal', about: 'zu Portugal', aboutEm: 'zu *Portugal*', toEm: 'für *Portugal*', inEm: 'in *Portugal*', label: 'In Portugal',
     cardAlt: 'Porto und der Douro, Portugal', heroAlt: 'Rabelo-Boot auf dem Douro in Porto', caption: 'Porto, Portugal', requestAlt: 'Coimbra mit der portugiesischen Flagge',
-    lead: 'Sie möchten in Portugal leben, studieren, arbeiten oder mit Ihrer Familie zusammenkommen? Die Analyse beginnt mit Ihrem Ziel und den vorhandenen Unterlagen.',
+    lead: 'Sie möchten in Portugal leben, studieren, arbeiten oder mit Ihrer Familie zusammenkommen?\nDie Analyse beginnt mit Ihrem Ziel und den vorhandenen Unterlagen.',
     overviewTitle: '*Portugal* verlangt mehr,\nals nur eine Kategorie\nzu wählen.',
     fronts: [
       ['casa', 'Aufenthalt', 'Umzugs- und Aufenthaltsvorhaben für Einzelpersonen und Familien mit unterschiedlichen Zielen und Situationen.'],
@@ -120,7 +120,7 @@ const services = {
   intercambio: { name: 'Auslandsaufenthalte', titleEm: '*Auslandsaufenthalte*', short: 'Unterlagen für ein Studium im Ausland, je nach Land, Zeitraum und Programm.', alt: 'Zwei Absolventinnen in Talar und Hut feiern ihren Abschluss',
     lead: 'Planen Sie die Unterlagen für einen Auslandsaufenthalt mit einer ersten Orientierung. Nennen Sie das Land, den geplanten Zeitraum und die Art des Studiums oder Programms.' },
   'viagens-internacionais': { name: 'Internationale Reisen', titleEm: 'Internationale *Reisen*', short: 'Reisevorbereitung je nach Ziel, Zeitraum und Anlass.', alt: 'Paar mit Koffern auf dem Weg durch einen Flughafen',
-    lead: 'Organisieren Sie die Vorbereitung einer internationalen Reise. Nennen Sie Ziel, Zeitraum und Anlass, damit unser Team versteht, welche Fragen Sie klären möchten.' },
+    lead: 'Organisieren Sie die Vorbereitung einer internationalen Reise.\nNennen Sie Ziel, Zeitraum und Anlass, damit unser Team versteht, welche Fragen Sie klären möchten.' },
 };
 
 export default {
@@ -148,6 +148,9 @@ export default {
     knowService: 'Leistung ansehen',
     seeAllDestinations: 'Alle 9 Ziele ansehen',
     showFewerDestinations: 'Weniger Ziele anzeigen',
+    stepsMore: 'Schritte im Detail ansehen',
+    stepsLess: 'Schrittdetails ausblenden',
+    openExplanation: 'Erklärung öffnen',
     whatsappFab: 'Aureum über WhatsApp kontaktieren',
   },
   meta: {
@@ -160,7 +163,6 @@ export default {
     privacy: { title: 'Datenschutz | Aureum', description: 'Datenschutzhinweise für die Website und die Kontaktformulare von Aureum, in fünf Sprachen.' },
   },
   home: {
-    heroLead: 'Orientierung für Einzelpersonen und Familien, die außerhalb Brasiliens leben, studieren, arbeiten oder reisen möchten.',
     heroTitle: 'Aureum — internationale Beratung',
     about: {
       eyebrow: '01 · Über uns',
@@ -174,7 +176,7 @@ export default {
     approach: {
       eyebrow: '02 · Unsere Beratung',
       title: 'Was Sie *von Aureum erwarten können.*',
-      note: 'Für das erste Gespräch müssen Sie keine Unterlagen sammeln. Erzählen Sie uns einfach, wohin Sie möchten und was Sie dort vorhaben.',
+      note: 'Für das erste Gespräch müssen Sie keine Unterlagen sammeln.\nErzählen Sie uns einfach, wohin Sie möchten und was Sie dort vorhaben.',
       items: [
         ['orientar', 'Individuelle Beratung', 'Jede Empfehlung geht von Ihrem Ziel, Ihrem Vorhaben und Ihrer aktuellen Situation aus.'],
         ['documentos', 'Unterlagen', 'Wir sagen Ihnen, welche Unterlagen Sie brauchen, und erklären, wofür sie dienen.'],
@@ -187,12 +189,12 @@ export default {
     destinations: {
       eyebrow: '03 · Ziele',
       title: 'Jedes Land hat *eigene Regeln.*',
-      text: 'Anforderungen, Behörden und Fristen unterscheiden sich von Land zu Land. Im Ausland beraten wir zu Studium, Arbeit, Aufenthalt und Familie.',
+      text: 'Anforderungen, Behörden und Fristen unterscheiden sich von Land zu Land.\nIm Ausland beraten wir zu Studium, Arbeit, Aufenthalt und Familie.',
     },
     services: {
       eyebrow: '04 · Leistungen',
       title: 'Beratung für *jede Phase* Ihres Vorhabens.',
-      text: 'Fünf Leistungsbereiche, vom Visum bis zur Reise. Wählen Sie einen aus, um zu sehen, was enthalten ist und wie es funktioniert.',
+      text: 'Fünf Leistungsbereiche, vom Visum bis zur Reise.\nWählen Sie einen aus, um zu sehen, was enthalten ist und wie es funktioniert.',
       helpTitle: 'Sie wissen noch nicht, welche Leistung passt?',
       helpText: 'Nennen Sie uns Ihr Ziel, und das Team empfiehlt die passende Leistung.',
     },
@@ -201,9 +203,9 @@ export default {
       title: 'So begleiten wir *Ihren Fall.*',
       text: 'Sie wissen in jeder Phase, was passiert, bevor es weitergeht.',
       steps: [
-        ['Sie nennen\nIhr Ziel', 'Sie senden Ihre Anfrage über das Formular, ohne persönliche Unterlagen. Das Team antwortet mit einer ersten Orientierung.'],
+        ['Sie nennen\nIhr Ziel', 'Sie senden Ihre Anfrage über das Formular, ohne persönliche Unterlagen.\nDas Team antwortet mit einer ersten Orientierung.'],
         ['Wir prüfen\nIhre Situation', 'Das Team prüft die Angaben und bestätigt, welche Schritte die Beratung umfassen kann.'],
-        ['Sie erhalten\ndas Angebot', 'Das Angebot beschreibt Umfang und Honorar. Sie entscheiden, ob Sie fortfahren möchten.'],
+        ['Sie erhalten\ndas Angebot', 'Das Angebot beschreibt Umfang und Honorar.\nSie entscheiden, ob Sie fortfahren möchten.'],
         ['Wir setzen\ndas Vereinbarte um', 'Wir begleiten Ihre Unterlagen und jede Tätigkeit, die zur Leistung gehört.'],
         ['Sie wissen,\nwie es weitergeht', 'Zum Abschluss erhalten Sie Hinweise für die nächsten Schritte in Ihrem Fall.'],
       ],
@@ -219,7 +221,7 @@ export default {
         ['BEHÖRDEN', 'selo', 'Prüfen und entscheiden', 'Die endgültige Entscheidung über Visa und Genehmigungen liegt ausschließlich bei den zuständigen Behörden.', ['Festlegung der Regeln und Anforderungen.', 'Prüfung der Anträge und Unterlagen.', 'Entscheidungen und Bearbeitungsfristen.']],
       ],
       limitsTitle: 'Klare Erwartungen von Anfang an.',
-      limitsText: 'Aureum garantiert weder eine Genehmigung noch Entscheidungsfristen. Anforderungen können sich unterscheiden und sich im Verlauf ändern.',
+      limitsText: 'Aureum garantiert weder eine Genehmigung noch Entscheidungsfristen.\nAnforderungen können sich unterscheiden und sich im Verlauf ändern.',
     },
     faq: {
       eyebrow: '07 · Häufige Fragen',
@@ -229,7 +231,7 @@ export default {
     nextStep: {
       eyebrow: 'Nächster Schritt',
       title: 'Sprechen wir\nüber *Ihren Fall?*',
-      text: 'Die Erstanalyse ist immer kostenlos. Erzählen Sie uns, wohin Sie möchten und was Sie klären müssen.',
+      text: 'Die Erstanalyse ist immer kostenlos.\nErzählen Sie uns, wohin Sie möchten und was Sie klären müssen.',
       imageAlt: 'Das Opernhaus von Sydney vom Hafen aus',
     },
     moment: {
@@ -247,7 +249,7 @@ export default {
     contact: {
       eyebrow: '09 · Kontakt',
       title: 'Erzählen Sie uns\nvon *Ihrem Vorhaben.*',
-      text: 'Sagen Sie uns, wohin Sie möchten und was Sie klären müssen. Die Erstanalyse ist immer kostenlos.',
+      text: 'Sagen Sie uns, wohin Sie möchten und was Sie klären müssen.\nDie Erstanalyse ist immer kostenlos.',
       howTitle: 'So funktioniert der erste Kontakt',
       howText: 'Sie nennen Ziel, Zielland und aktuelle Situation. Ihre Anfrage geht direkt an das Aureum-Team, das per E-Mail oder WhatsApp antwortet – je nachdem, was Sie angeben.',
       points: [['documentos', 'Keine Unterlagen in diesem Schritt'], ['acompanhar', 'Antwort vom Aureum-Team'], ['orientar', 'Rückmeldung per E-Mail oder WhatsApp'], ['selo', 'Kostenlose Analyse']],
@@ -256,15 +258,15 @@ export default {
   faq: {
     visaKind: ['Woher weiß ich, welches Visum ich beantragen soll?', 'Die passende Kategorie hängt vom Zielland, vom Reisezweck und von den Umständen Ihres Falls ab. Die erste Orientierung hilft zu erkennen, welche Angaben und Voraussetzungen zu prüfen sind.'],
     visaGuarantee: ['Garantiert Aureum die Erteilung des Visums?', 'Nein. Die endgültige Entscheidung über Visa und Genehmigungen liegt ausschließlich bei den zuständigen Behörden. Aureum berät und begleitet das, was im Angebot vorgesehen ist.'],
-    visaDocs: ['Welche Unterlagen werde ich brauchen?', 'Die Unterlagen hängen von der Kategorie und Ihrer persönlichen Situation ab. Die Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
-    price: ['Was kostet die Beratung?', 'Das Angebot beschreibt Umfang und Honorar. Sie entscheiden, ob Sie fortfahren möchten.'],
+    visaDocs: ['Welche Unterlagen werde ich brauchen?', 'Die Unterlagen hängen von der Kategorie und Ihrer persönlichen Situation ab.\nDie Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
+    price: ['Was kostet die Beratung?', 'Das Angebot beschreibt Umfang und Honorar.\nSie entscheiden, ob Sie fortfahren möchten.'],
     firstFree: ['Ist die Erstanalyse kostenpflichtig?', 'Nein. Die Erstanalyse ist immer kostenlos. Danach erhalten Sie das Angebot und entscheiden, ob Sie fortfahren möchten.'],
-    time: ['Wie lange dauert es, ein Visum zu erhalten?', 'Aureum garantiert weder eine Genehmigung noch Entscheidungsfristen. Anforderungen können sich unterscheiden und sich im Verlauf ändern.'],
+    time: ['Wie lange dauert es, ein Visum zu erhalten?', 'Aureum garantiert weder eine Genehmigung noch Entscheidungsfristen.\nAnforderungen können sich unterscheiden und sich im Verlauf ändern.'],
     abroad: ['Kann ich auch von außerhalb Brasiliens beginnen?', 'Ja. Das Formular akzeptiert Telefonnummern aus allen Ländern, und das Team antwortet per E-Mail oder WhatsApp – je nachdem, was Sie angeben.'],
     after: ['Was passiert, nachdem ich meine Angaben geteilt habe?', 'Das Team prüft die Angaben und bestätigt, welche Schritte die Beratung umfassen kann.'],
-    docs: ['Welche Unterlagen muss ich zusammenstellen?', 'Die Unterlagen hängen von der Kategorie und Ihrer persönlichen Situation ab. Die Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
-    guarantee: ['Garantiert Aureum eine Genehmigung?', 'Voraussetzungen und Unterlagen hängen vom Verfahren ab. Fristen und endgültige Entscheidungen liegen bei den Behörden, und Aureum garantiert keine Genehmigung.'],
-    citizenRight: ['Woher weiß ich, ob ich Anspruch auf die Staatsangehörigkeit habe?', 'Das hängt von Ihren Bindungen zum Land und den Regeln ab, die für Ihren Fall gelten. Die Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
+    docs: ['Welche Unterlagen muss ich zusammenstellen?', 'Die Unterlagen hängen von der Kategorie und Ihrer persönlichen Situation ab.\nDie Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
+    guarantee: ['Garantiert Aureum eine Genehmigung?', 'Voraussetzungen und Unterlagen hängen vom Verfahren ab.\nFristen und endgültige Entscheidungen liegen bei den Behörden, und Aureum garantiert keine Genehmigung.'],
+    citizenRight: ['Woher weiß ich, ob ich Anspruch auf die Staatsangehörigkeit habe?', 'Das hängt von Ihren Bindungen zum Land und den Regeln ab, die für Ihren Fall gelten.\nDie Erstanalyse hilft zu erkennen, was geprüft werden muss.'],
     citizenGuarantee: ['Garantiert Aureum die Anerkennung der Staatsangehörigkeit?', 'Nein. Die endgültige Entscheidung über Staatsangehörigkeit liegt ausschließlich bei den zuständigen Behörden. Aureum berät und begleitet das, was im Angebot vorgesehen ist.'],
     citizenDocs: ['Brauche ich die Unterlagen meiner Familie, um zu beginnen?', 'Nein. Erzählen Sie uns, was Sie bereits wissen und gesammelt haben. Die Analyse zeigt, welche Urkunden und Register geprüft werden müssen. Senden Sie beim ersten Kontakt keine persönlichen Unterlagen.'],
   },
@@ -283,7 +285,7 @@ export default {
     fronts: {
       eyebrow: 'Beratungsbereiche',
       title: (c) => `So beraten wir Sie ${c.inEm}`,
-      text: 'Jede Situation erfordert eine individuelle Analyse. Verfügbarkeit und Umfang der Beratung werden vor der Beauftragung bestätigt.',
+      text: 'Jede Situation erfordert eine individuelle Analyse.\nVerfügbarkeit und Umfang der Beratung werden vor der Beauftragung bestätigt.',
     },
     how: {
       eyebrow: 'Ablauf',
@@ -292,16 +294,16 @@ export default {
       steps: [
         ['Sie nennen Ihr Ziel', 'Sie senden Ihre Anfrage über das Formular, ohne persönliche Unterlagen.'],
         ['Kostenlose Analyse', 'Das Team prüft Ihren Fall und bestätigt, welche Schritte die Beratung umfassen kann.'],
-        ['Sie erhalten das Angebot', 'Das Angebot beschreibt Umfang und Honorar. Sie entscheiden, ob Sie fortfahren möchten.'],
+        ['Sie erhalten das Angebot', 'Das Angebot beschreibt Umfang und Honorar.\nSie entscheiden, ob Sie fortfahren möchten.'],
       ],
       limitsTitle: 'Klare Erwartungen von Anfang an.',
-      limitsText: 'Voraussetzungen und Unterlagen hängen vom Verfahren ab. Fristen und endgültige Entscheidungen liegen bei den Behörden, und Aureum garantiert keine Genehmigung.',
+      limitsText: 'Voraussetzungen und Unterlagen hängen vom Verfahren ab.\nFristen und endgültige Entscheidungen liegen bei den Behörden, und Aureum garantiert keine Genehmigung.',
     },
     faq: { eyebrow: 'Häufige Fragen', title: (c) => `Fragen\n${c.aboutEm}`, more: 'Nicht gefunden, wonach Sie suchen?' },
     request: {
       eyebrow: 'Kostenlose Analyse',
       title: (c) => `Brauchen Sie Orientierung\n${c.toEm}?`,
-      text: 'Nennen Sie Ihr Ziel und Ihre aktuelle Situation. Das Team antwortet mit einer ersten Orientierung.',
+      text: 'Nennen Sie Ihr Ziel und Ihre aktuelle Situation.\nDas Team antwortet mit einer ersten Orientierung.',
       points: [['documentos', 'Keine persönlichen Unterlagen beim ersten Kontakt.'], ['acompanhar', 'Das Team antwortet mit einer ersten Orientierung.'], ['orientar', 'Sie entscheiden nach dem Angebot, ob Sie fortfahren.']],
       formTitle: (c) => `Analyse ${c.to} anfragen`,
     },
@@ -314,7 +316,7 @@ export default {
       secondary: 'Zielländer ansehen',
       highlight: ['Zielländer', '9 Länder'],
       overviewTitle: 'Das richtige Visum\nhängt *von Ihrem Fall ab.*',
-      overviewText: 'Die passende Kategorie hängt vom Zielland, vom Reisezweck und vom Stand Ihres Vorhabens ab. Die Analyse beginnt mit diesen Punkten.',
+      overviewText: 'Die passende Kategorie hängt vom Zielland, vom Reisezweck und vom Stand Ihres Vorhabens ab.\nDie Analyse beginnt mit diesen Punkten.',
       aspects: [
         ['localizacao', 'Zielland', 'In welches Land Sie möchten und für wie lange.'],
         ['rota', 'Zweck', 'Leben, arbeiten, studieren oder mit der Familie zusammenkommen.'],
@@ -406,7 +408,7 @@ export default {
     links: { sobre: 'Über uns', como: 'Ablauf', duvidas: 'Häufige Fragen', analise: 'Analyse anfragen', primeiro: 'Erster Kontakt' },
     rights: '© 2026 Aureum. Alle Rechte vorbehalten.',
     privacy: 'Datenschutzerklärung',
-    disclaimer: 'Verfügbarkeit der Leistungen, betreute Länder und kommerzielle Bedingungen müssen vor der Beauftragung bestätigt werden. Prüfung und Fristen hängen von den zuständigen Behörden ab.',
+    disclaimer: 'Verfügbarkeit der Leistungen, betreute Länder und kommerzielle Bedingungen müssen vor der Beauftragung bestätigt werden.\nPrüfung und Fristen hängen von den zuständigen Behörden ab.',
   },
   privacy: {
     eyebrow: 'Datenschutz',
