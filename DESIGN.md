@@ -1,4 +1,16 @@
-# Aureum — identidade preservada
+# Aureum — sistema visual (dezembro de 2026)
+
+Fonte: Figma "AUREUM INSTAGRAM" › Site / páginas atualizadas / GPT.
+
+- Cores: floresta `#0C231C` (seções escuras e cabeçalho), tinta `#0A211B` (texto sobre claro), creme `#F4EFE6` (seções claras), marfim `#E9DDCD` (texto secundário sobre escuro), dourado `#C9A86B` (rótulos e detalhes sobre escuro), bronze `#795629` (rótulos, fios e itálicos sobre claro), verde texto `#385247`, esmeralda `#1C4C3C` (botões primários).
+- Tipografia: títulos em Lora 400 (com destaque em itálico), textos e interface em Inter 400/500. Fontes locais em `public/assets/fonts/` (Lora sob licença OFL, ver `LORA-OFL.txt`).
+- Grade: conteúdo até 1280 px, margens laterais de 20 a 80 px, seções com 56 a 76 px de respiro vertical.
+- Componentes: botões em pílula (primário, claro, contorno), cards de destino com foto e borda dourada, listas com fios bronze, perguntas frequentes em `<details>`, formulário em cartão branco, painel de WhatsApp e menu móvel em cartão creme.
+- Movimento: vídeo e assinatura animada na abertura; transições de 160 a 420 ms; `prefers-reduced-motion` desliga animações e pausa o vídeo.
+- Acessibilidade: link "pular para o conteúdo", foco visível dourado, menus com `aria-expanded`, Escape fecha painéis, contraste AA verificado com axe nos testes de navegador.
+
+## Histórico
+
 
 Site comercial de assessoria internacional. Esta recuperação preserva a direção visual existente: hero em vídeo com logo vetorial, seções editoriais, destinos com fotografias e painéis separados de Mia e WhatsApp.
 

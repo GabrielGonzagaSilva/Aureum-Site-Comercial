@@ -1,10 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { applySharedHeader } from './scripts/shared-header.mjs';
+import { renderSite } from './site/render.mjs';
 import { applyLeadForms } from './scripts/lead-forms.mjs';
-import { applyServiceCards, applyServicePages } from './scripts/service-cards.mjs';
-import { applyLocalizedCopy } from './scripts/localized-copy.mjs';
-import { applySiteRefinement } from './scripts/site-refinement.mjs';
 import { applySearchMetadata } from './scripts/search-metadata.mjs';
 import { applyContentSecurity } from './scripts/content-security.mjs';
 import { verify, filesUnder } from './scripts/verify.mjs';
@@ -23,21 +20,17 @@ const video = Buffer.concat(videoParts);
 if (video.length !== media.bytes || createHash('sha256').update(video).digest('hex') !== media.sha256) throw new Error('Recovered video checksum mismatch');
 await mkdir('public/assets', { recursive: true });
 await writeFile(media.output, video);
+
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
+// Static assets (fonts, photos, brand, CSS and JS) come from public/; every page is rendered from site/.
 await cp('public', 'dist', { recursive: true });
-const localizedCopy = await applyLocalizedCopy('dist');
-console.log('Applied localized copy to ' + localizedCopy.pages + ' pages (' + localizedCopy.changed + ' updated).');
-await applySharedHeader('dist');
+const pages = await renderSite('dist');
+console.log('Rendered ' + pages.length + ' pages from site/content (5 locales).');
 const leadForms = await applyLeadForms('dist');
 console.log('Prepared ' + leadForms.forms + ' lead forms on ' + leadForms.pages + ' pages.');
-const serviceCards = await applyServiceCards('dist');
-console.log('Applied service photo cards to ' + serviceCards.pages + ' pages.');
-const servicePages = await applyServicePages('dist');
-console.log('Prepared ' + servicePages.pages + ' localized service arrival pages.');
-const siteRefinement = await applySiteRefinement('dist');
-console.log('Applied the shared visual and motion system to ' + siteRefinement.pages + ' marketing pages.');
 await applySearchMetadata('dist');
+
 const outputFiles = await filesUnder('dist');
 const versions = new Map();
 for (const file of outputFiles.filter(file => /\.(?:js|css)$/.test(file) || file === 'dist/assets/brand/favicon-aureum.svg')) {
@@ -64,4 +57,3 @@ await writeFile('dist/release.json', JSON.stringify({
   assets,
 }, null, 2) + '\n');
 console.log(`Built ${verification.pages} pages and ${verification.files} files from Git source.`);
-

@@ -1,21 +1,39 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { resolve, dirname, extname, join, relative, basename } from 'node:path';
+import { resolve, dirname, extname, join, relative } from 'node:path';
 import { Script } from 'node:vm';
 import { fileURLToPath } from 'node:url';
+
+export const LOCALES = ['pt', 'en', 'es', 'fr', 'de'];
+export const HTML_LANG = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', de: 'de' };
+export const DESTINATIONS = ['portugal', 'canada', 'londres', 'irlanda', 'espanha', 'australia', 'alemanha', 'franca', 'brasil'];
+export const SERVICES = ['vistos', 'cidadania', 'passaporte-e-documentos', 'intercambio', 'viagens-internacionais'];
 
 export async function filesUnder(root) {
   const entries = await readdir(root, { withFileTypes: true });
   return (await Promise.all(entries.map(e => e.isDirectory() ? filesUnder(join(root, e.name)) : [join(root, e.name)]))).flat().sort();
 }
 
-export async function verify(root = 'public') {
+export function localeOf(relativePath) {
+  const first = relativePath.split('/').filter(Boolean)[0];
+  return LOCALES.includes(first) && first !== 'pt' ? first : 'pt';
+}
+
+// Route of a page inside its locale, e.g. "destinos/portugal/" or "" for the home page.
+function localRoute(relativePath) {
+  const segments = relativePath.split('/').filter(Boolean);
+  if (segments[segments.length - 1] === 'index.html') segments.pop();
+  if (LOCALES.includes(segments[0]) && segments[0] !== 'pt') segments.shift();
+  return segments.length ? segments.join('/') + '/' : '';
+}
+
+export async function verify(root = 'dist') {
   const files = await filesUnder(root);
   const htmlFiles = files.filter(f => extname(f) === '.html');
   const failures = [];
   let scripts = 0;
-  let headerPages = 0;
-  let sharedHeaderPages = 0;
-  const builtOutput = basename(resolve(root)) === 'dist';
+  let marketingPages = 0;
+  let leadFormCount = 0;
+
   for (const file of files) {
     if (!['.html', '.css', '.js'].includes(extname(file))) continue;
     const content = await readFile(file, 'utf8');
@@ -23,109 +41,41 @@ export async function verify(root = 'public') {
       try { new Script(content, { filename: file }); scripts++; } catch (e) { failures.push(e.message); }
       continue;
     }
+    const relativePath = relative(resolve(root), file).replace(/\\/g, '/');
     if (extname(file) === '.html') {
       if (/https:\/\/vercel\.live\//.test(content)) failures.push(`${file}: injected deployment toolbar`);
-      if (/>\s*\\[nN]\s*</.test(content)) failures.push(`${file}: stray header escape`);
       const inline = [...content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
       for (const [i, match] of inline.entries()) {
         if (/\bsrc\s*=|application\/ld\+json/i.test(match[1]) || !match[2].trim()) continue;
         try { new Script(match[2], { filename: `${file}:inline-${i}` }); scripts++; } catch (e) { failures.push(e.message); }
       }
-      const headerIds = [...content.matchAll(/\sid=["']hdr["']/gi)];
-      if (headerIds.length) {
-        headerPages += 1;
-        const headerBlocks = [...content.matchAll(/<header\b(?=[^>]*\sid=["']hdr["'])[^>]*>[\s\S]*?<\/header>/gi)];
-        if (headerIds.length !== 1 || headerBlocks.length !== 1) failures.push(file + ': expected exactly one shared header');
-        const header = headerBlocks[0]?.[0] ?? '';
-        const headerOpen = header.match(/<header\b[^>]*>/i)?.[0] ?? '';
-        const logoAnchors = [...header.matchAll(/<a(?=\s)[^>]*\sclass=["']logo["'][^>]*>/gi)];
-        const whiteVariants = (header.match(/class=["'][^"']*logo-img--white[^"']*["']/gi) || []).length;
-        const inkVariants = (header.match(/class=["'][^"']*logo-img--ink[^"']*["']/gi) || []).length;
-        if (logoAnchors.length !== 1) failures.push(file + ': expected one desktop logo link');
-        if (whiteVariants !== 1 || inkVariants !== 1) failures.push(file + ': expected one white and one ink logo variant');
 
-        const menuIds = [...content.matchAll(/\sid=["']mmenu["']/gi)];
-        const menuOpen = content.match(/<div\b(?=[^>]*\sid=["']mmenu["'])[^>]*>/i)?.[0] ?? '';
-        const menuStart = content.search(/<div\b(?=[^>]*\sid=["']mmenu["'])[^>]*>/i);
-        const menuSnippet = menuStart >= 0 ? content.slice(menuStart, menuStart + 1600) : '';
-        const menuWhite = (menuSnippet.match(/class=["'][^"']*logo-img--white[^"']*["']/gi) || []).length;
-        const menuInk = (menuSnippet.match(/class=["'][^"']*logo-img--ink[^"']*["']/gi) || []).length;
-        if (menuIds.length !== 1) failures.push(file + ': expected exactly one mobile navigation container');
-        if (menuWhite !== 1 || menuInk !== 1) failures.push(file + ': expected one white and one ink logo variant in mobile navigation');
-        if (!/href=["']\/aureum-enhancements\.css(?:[?#][^"']*)?["']/i.test(content)) {
-          failures.push(file + ': missing shared header stylesheet');
-        }
-        const sharedStylesheet = /<link\b(?=[^>]*href=["']\/aureum-enhancements\.css(?:[?#][^"']*)?["'])[^>]*>/i.exec(content);
-        const lastInlineStyle = content.lastIndexOf('</style>');
-        if (sharedStylesheet && sharedStylesheet.index < lastInlineStyle) {
-          failures.push(file + ': shared override stylesheet must load after inline page styles');
-        }
-        const editorialHeaders = [...content.matchAll(/<header\b(?=[^>]*class=["'][^"']*\bpage-header\b[^"']*["'])[^>]*>([\s\S]*?)<\/header>/gi)];
-        if (content.includes('id="home"') && editorialHeaders.length !== 5) {
-          failures.push(file + ': expected five editorial section headers; found ' + editorialHeaders.length);
-        }
-        for (const [, block] of editorialHeaders) {
-          if (!/<div\b(?=[^>]*class=["'][^"']*\bheading-group\b[^"']*["'])[^>]*>[\s\S]*?<\/div>\s*<p\b(?=[^>]*class=["'][^"']*\bpage-intro\b[^"']*["'])/i.test(block)) {
-            failures.push(file + ': editorial description must follow its heading group');
-          }
-          const intro = block.match(/<p\b(?=[^>]*class=["'][^"']*\bpage-intro\b[^"']*["'])[^>]*>([\s\S]*?)<\/p>/i);
-          // The Portuguese services subtitle intentionally separates its two sentences.
-          const serviceIntroBreak = /\bid=["']aureum-services-title["']/i.test(block)
-            && /<html\b[^>]*\blang=["']pt(?:-[^"']+)?["']/i.test(content)
-            && (intro?.[1].match(/<br\s*\/?>/gi) || []).length === 1;
-          if (intro && /<br\s*\/?>/i.test(intro[1]) && !serviceIntroBreak) {
-            failures.push(file + ': editorial descriptions must not contain forced line breaks');
-          }
-        }
-        const destinationStart = content.search(/<section\b(?=[^>]*\bid=["']destinos["'])/i);
-        if (destinationStart >= 0) {
-          const destinationEnd = content.indexOf('</section>', destinationStart);
-          const destinationSection = content.slice(destinationStart, destinationEnd >= 0 ? destinationEnd : content.length);
-          const destinationLead = destinationSection.match(/<p\b(?=[^>]*class=["'][^"']*\blead\b[^"']*["'])[^>]*>([\s\S]*?)<\/p>/i);
-          if (destinationLead && /<br\s*\/?>/i.test(destinationLead[1])) {
-            failures.push(file + ': destination description must remain a continuous paragraph');
-          }
-        }
+      const locale = localeOf(relativePath);
+      const lang = content.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];
+      if (lang !== HTML_LANG[locale]) failures.push(`${file}: html lang must be ${HTML_LANG[locale]} (found ${lang})`);
+      if (!/<title>[^<]{8,}<\/title>/.test(content)) failures.push(`${file}: missing title`);
+      if (!/<meta name="description" content="[^"]{40,}">/.test(content)) failures.push(`${file}: missing meta description`);
+      if (!/<meta name="viewport" content="width=device-width/.test(content)) failures.push(`${file}: missing responsive viewport`);
+      if ((content.match(/<h1\b/g) || []).length !== 1) failures.push(`${file}: expected exactly one h1`);
+      if ((content.match(/data-site-header/g) || []).length !== 1) failures.push(`${file}: expected exactly one site header`);
+      if ((content.match(/id="mobile-menu"/g) || []).length !== 1) failures.push(`${file}: expected exactly one mobile menu`);
+      if (!/<footer class="site-footer">/.test(content)) failures.push(`${file}: missing site footer`);
+      if (!/href="\/privacidade\.html"/.test(content)) failures.push(`${file}: footer must link to the privacy notice`);
 
-        if (builtOutput) {
-          const hasHeaderMarker = /data-aureum-component=["']shared-header["']/.test(headerOpen);
-          const hasMenuMarker = /data-aureum-component=["']shared-mobile-navigation["']/.test(menuOpen);
-          if (!hasHeaderMarker || !hasMenuMarker) failures.push(file + ': shared navigation was not generated by the build component');
-          else sharedHeaderPages += 1;
+      if (relativePath !== 'privacidade.html') {
+        marketingPages += 1;
+        const route = localRoute(relativePath);
+        for (const target of LOCALES) {
+          const expected = (target === 'pt' ? '/' : `/${target}/`) + route;
+          if (!content.includes(`href="${expected}" hreflang="${HTML_LANG[target]}"`)) failures.push(`${file}: language switcher is missing ${expected}`);
         }
-
-        const relativePath = relative(resolve(root), file).replace(/\\/g, '/');
-        const segments = relativePath.split('/').filter(Boolean);
-        const locale = ['en', 'es', 'fr', 'de'].includes(segments[0]) ? segments[0] : 'pt';
-        const routeSegments = [...segments];
-        if (routeSegments[routeSegments.length - 1] === 'index.html') routeSegments.pop();
-        if (['en', 'es', 'fr', 'de'].includes(routeSegments[0])) routeSegments.shift();
-        const destination = routeSegments[0] === 'destinos' ? routeSegments[1] : null;
-        const homeHref = locale === 'pt' ? '/' : '/' + locale + '/';
-
-        if (destination) {
-          if (!header.includes('href="' + homeHref + '"')) failures.push(file + ': logo must return to the current locale home');
-          for (const targetLocale of ['pt', 'en', 'es', 'fr', 'de']) {
-            const prefix = targetLocale === 'pt' ? '' : '/' + targetLocale;
-            const expected = prefix + '/destinos/' + destination + '/';
-            if (!header.includes('href="' + expected + '"')) failures.push(file + ': language switcher is missing ' + expected);
-          }
-          for (const section of ['servicos', 'sobre', 'como-funciona', 'contato']) {
-            if (!header.includes('href="' + homeHref + '#' + section + '"')) failures.push(file + ': section link must target ' + homeHref + '#' + section);
-          }
-        } else {
-          if (!header.includes('href="#top"')) failures.push(file + ': homepage logo must target #top');
-          for (const section of ['servicos', 'sobre', 'como-funciona', 'contato']) {
-            if (!header.includes('href="#' + section + '"')) failures.push(file + ': homepage section link is missing #' + section);
-          }
-        }
+        const home = locale === 'pt' ? '/' : `/${locale}/`;
+        for (const destination of DESTINATIONS) if (!content.includes(`href="${home}destinos/${destination}/"`)) failures.push(`${file}: navigation is missing destination ${destination}`);
+        for (const service of SERVICES) if (!content.includes(`href="${home}servicos/${service}/"`)) failures.push(`${file}: navigation is missing service ${service}`);
       }
-    }
-    if (builtOutput) {
-      const leadForms = [...content.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].filter((match) => {
-        const open = match[0].match(/^<form\b[^>]*>/i)?.[0] ?? '';
-        return /\bclass=["'][^"']*\blead\b[^"']*["']/i.test(open);
-      });
+
+      const leadForms = [...content.matchAll(/<form\b[^>]*>[\s\S]*?<\/form>/gi)].filter((match) => /\bclass=["'][^"']*\blead\b[^"']*["']/i.test(match[0].match(/^<form\b[^>]*>/i)?.[0] ?? ''));
+      leadFormCount += leadForms.length;
       for (const [index, match] of leadForms.entries()) {
         const form = match[0];
         const open = form.match(/^<form\b[^>]*>/i)?.[0] ?? '';
@@ -135,18 +85,22 @@ export async function verify(root = 'public') {
         if (/<input\b(?=[^>]*\bname=["']email["'])(?=[^>]*\brequired\b)/i.test(form)) failures.push(file + ': email must remain optional');
         if (!/contact-method-note/.test(form)) failures.push(file + ': lead form ' + index + ' is missing the contact requirement');
         if (!/name=["']website["']/.test(form)) failures.push(file + ': lead form ' + index + ' is missing the spam honeypot');
+        if (!/name=["']consentimento["']/.test(form) || !/href="\/privacidade\.html#/.test(form)) failures.push(file + ': lead form ' + index + ' must link the privacy notice in its consent');
       }
       if (leadForms.length) {
         if (!/href=["']\/assets\/css\/aureum-lead-form\.css(?:[?#][^"']*)?["']/i.test(content)) failures.push(file + ': missing shared lead form stylesheet');
         if (!/src=["']\/assets\/js\/aureum-lead-form\.js(?:[?#][^"']*)?["']/i.test(content)) failures.push(file + ': missing shared lead form script');
       }
+      if (/Sem envio automático|não realiza envio automático|Preparar mensagem/.test(content)) failures.push(file + ': outdated manual-sending copy');
     }
+
     const references = [
       ...content.matchAll(/\b(?:href|src|poster)\s*=\s*["']([^"']+)["']/gi),
+      ...content.matchAll(/\bsrcset\s*=\s*["']([^"']+)["']/gi).flatMap(([, set]) => set.split(',').map((part) => [null, part.trim().split(/\s+/)[0]])),
       ...content.matchAll(/url\(\s*["']?([^\s)"']+)/gi),
     ];
     for (const [, value] of references) {
-      if (/^(?:#|https?:|data:|blob:|mailto:|tel:|javascript:)/i.test(value)) continue;
+      if (!value || /^(?:#|https?:|data:|blob:|mailto:|tel:|javascript:)/i.test(value)) continue;
       const pathname = value.split(/[?#]/)[0];
       if (!pathname || pathname.startsWith('/api/')) continue;
       const target = pathname.startsWith('/') ? resolve(root, '.' + pathname) : resolve(dirname(file), pathname);
@@ -155,70 +109,20 @@ export async function verify(root = 'public') {
       if (!(await Promise.all(candidates.map(async p => { try { return (await stat(p)).isFile(); } catch { return false; } }))).some(Boolean)) failures.push(`${file}: missing ${value}`);
     }
   }
-  for (const locale of ['', 'en/', 'es/', 'fr/', 'de/']) {
-    for (const destination of ['portugal','espanha','australia','brasil','alemanha','canada','franca','irlanda','londres']) {
-      const expected = join(root, locale, 'destinos', destination, 'index.html');
-      if (!files.includes(expected)) failures.push(`Missing recovered route ${expected}`);
-    }
+
+  for (const locale of LOCALES) {
+    const prefix = locale === 'pt' ? '' : locale + '/';
+    const expected = [join(root, prefix, 'index.html')];
+    for (const destination of DESTINATIONS) expected.push(join(root, prefix, 'destinos', destination, 'index.html'));
+    for (const service of SERVICES) expected.push(join(root, prefix, 'servicos', service, 'index.html'));
+    for (const page of expected) if (!files.includes(page)) failures.push(`Missing route ${page}`);
   }
-  const critical = ['assets/hero-tower-bridge.mp4', 'assets/brand/logo-reduzida-branco.svg', 'assets/brand/logo-reduzida-preto.svg', 'assets/brand/logo-reduzida-bege.svg', 'assets/brand/logo-completa-branco.svg', 'assets/brand/favicon-aureum.svg', 'assets/fonts/aureum-refined-inter-400.woff', 'assets/fonts/aureum-refined-inter-500.woff', 'assets/fonts/aureum-refined-inter-700.woff', 'mia-profile-picture.webp', 'mia-ui.js', 'aureum-updates.js', 'assets/js/aureum-lead-form.js', 'assets/css/aureum-lead-form.css'];
+  const critical = ['privacidade.html', 'assets/hero-tower-bridge.mp4', 'assets/hero-tower-bridge-poster.jpg', 'assets/brand/aureum-motion-branco.svg', 'assets/brand/logo-reduzida-branco.svg', 'assets/brand/favicon-aureum.svg', 'assets/fonts/lora-400.woff2', 'assets/fonts/aureum-refined-inter-400.woff', 'assets/css/aureum-site.css', 'assets/js/aureum-site.js', 'assets/js/aureum-lead-form.js'];
   for (const asset of critical) if (!files.includes(join(root, asset))) failures.push(`Missing critical asset ${asset}`);
-  const sharedHeaderCss = await readFile(join(root, 'aureum-enhancements.css'), 'utf8').catch(() => '');
-  const requiredHeaderRules = [
-    '/* Sprint 1 — shared header component',
-    '#hdr .navbar .wrap',
-    '#hdr .navbar .logo .logo-img--white',
-    '#hdr.solid .navbar .logo .logo-img--ink',
-    '#mmenu .mmenu-top .logo .logo-img--ink',
-    '@media(max-width:1200px)',
-    '@media(max-width:760px)',
-  ];
-  for (const rule of requiredHeaderRules) {
-    if (!sharedHeaderCss.includes(rule)) failures.push('Missing shared header rule: ' + rule);
-  }
-  const requiredSprint2Rules = [
-    '/* Sprint 2 — buttons, cards and component states. */',
-    '.site-hdr.solid .btn-hdr',
-    '.ae-section a.ae-button',
-    '.aureum-refined .primary-button',
-    '.dc .dc__title',
-    '.dcard .dcard-body h3',
-    ':active:not(:disabled)',
-    '@media (prefers-reduced-motion:reduce)',
-  ];
-  for (const rule of requiredSprint2Rules) {
-    if (!sharedHeaderCss.includes(rule)) failures.push('Missing Sprint 2 UI rule: ' + rule);
-  }
-  const requiredSprint3Rules = [
-    '/* Sprint 3 — responsive editorial hierarchy and spacing. */',
-    '.aureum-refined .page-header',
-    'grid-template-columns:minmax(0,1fr)!important',
-    '.aureum-refined .page-title',
-    '#home #destinos .sec-head .lead',
-    '--aureum-editorial-header-gap:clamp',
-    '--aureum-editorial-section-gap:clamp',
-    'text-wrap:pretty',
-    '@media (max-width:1023px)',
-    '@media (max-width:767px)',
-  ];
-  for (const rule of requiredSprint3Rules) {
-    if (!sharedHeaderCss.includes(rule)) failures.push('Missing Sprint 3 editorial rule: ' + rule);
-  }
-  if (headerPages !== 50) failures.push('Expected 50 pages with a shared header; found ' + headerPages);
-  if (builtOutput && sharedHeaderPages !== 50) failures.push('Expected 50 build-generated shared headers; found ' + sharedHeaderPages);
-  if (builtOutput) {
-    for (const locale of ['', 'en/', 'es/', 'fr/', 'de/']) {
-      for (const service of ['vistos', 'cidadania', 'passaporte-e-documentos', 'intercambio', 'viagens-internacionais']) {
-        const expected = join(root, locale, 'servicos', service, 'index.html');
-        if (!files.includes(expected)) failures.push('Missing service route ' + expected);
-      }
-    }
-  }
-  const expectedPages = builtOutput ? 76 : 51;
-  if (htmlFiles.length !== expectedPages) failures.push(`Expected ${expectedPages} pages; found ${htmlFiles.length}`);
+  if (marketingPages !== 75) failures.push('Expected 75 marketing pages; found ' + marketingPages);
+  if (htmlFiles.length !== 76) failures.push(`Expected 76 pages; found ${htmlFiles.length}`);
   if (failures.length) throw new Error([...new Set(failures)].join('\n'));
-  return { pages: htmlFiles.length, files: files.length, parsedScripts: scripts, headerPages, sharedHeaderPages };
+  return { pages: htmlFiles.length, files: files.length, parsedScripts: scripts, marketingPages, leadForms: leadFormCount };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await verify(), null, 2));
-
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await verify(process.argv[2] || 'dist'), null, 2));

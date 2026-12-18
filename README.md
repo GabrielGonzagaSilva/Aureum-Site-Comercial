@@ -2,9 +2,13 @@
 
 Repositório oficial do site institucional/comercial público da Aureum, completamente separado do Hub interno.
 
-## Fonte de produção — recuperação de 11/11/2026
+## Estrutura atual — novo design de 17/12/2026
 
-O código servido está em `public/` e a API da Mia em `api/chat.mjs`, com o núcleo em `server/chat-core.mjs`. São 51 páginas recuperadas (home e nove destinos em cinco idiomas, mais privacidade), fotos, vídeo, logos vetoriais, fontes Inter e os ajustes mais recentes. O conteúdo anterior do GitHub foi preservado em `archive/github-20261106/` e no histórico.
+As páginas são geradas por `site/render.mjs` a partir de `site/content/<idioma>.mjs` (PT, EN, ES, FR e DE). `public/` guarda apenas fontes, fotos, marca, CSS e JS. Para mudar um texto, edite o módulo de conteúdo do idioma; para mudar o visual, edite `public/assets/css/aureum-site.css`. Detalhes em `docs/ARCHITECTURE.md` e `DESIGN.md`.
+
+## Fonte de produção — recuperação de 11/11/2026 (histórico)
+
+O código servido estava em `public/` e a API da Mia em `api/chat.mjs`, com o núcleo em `server/chat-core.mjs`. São 51 páginas recuperadas (home e nove destinos em cinco idiomas, mais privacidade), fotos, vídeo, logos vetoriais, fontes Inter e os ajustes mais recentes. O conteúdo anterior do GitHub foi preservado em `archive/github-20261106/` e no histórico.
 
 `main` → integração Git da Vercel → build → Production → https://aureum-site-comercial.vercel.app/. Branches secundárias geram Preview no mesmo projeto. Não publique alterações diretamente por upload de arquivos: faça commit para manter a origem rastreável.
 

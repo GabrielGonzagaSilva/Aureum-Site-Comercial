@@ -1,5 +1,15 @@
 # Changelog — Aureum Site Comercial
 
+## 2026-12-17 — Novo design do Figma em cinco idiomas
+
+- Site refeito a partir do Figma "AUREUM INSTAGRAM" › Site / páginas atualizadas / GPT: início com 11 seções, 9 páginas de destino, páginas completas de Vistos e Cidadania e páginas curtas de Passaporte e documentos, Intercâmbio e Viagens internacionais.
+- Páginas geradas por `site/render.mjs` a partir de módulos de conteúdo por idioma; textos novos traduzidos para inglês, espanhol, francês e alemão.
+- Textos alinhados ao envio direto do formulário: removidos "Sem envio automático", "Você decide quando encaminhar" e "Preparar contato"; a capa ganhou frase e botão "Solicitar análise".
+- Rodapé sem "Termos de uso" e "Cookies" (páginas inexistentes; o site não usa cookies) e sem Facebook e LinkedIn (perfis oficiais não configurados). Mantido o Instagram.
+- Aviso de privacidade com o texto aprovado (2026-11-25-v1) sem alterações, em novo layout.
+- Tipografia Lora + Inter, novo CSS único (`aureum-site.css`) e novo script (`aureum-site.js`). Removidas as camadas de CSS/JS antigas, o painel de contato legado e a interface pausada da Mia.
+- Testes: estrutura igual entre idiomas, invariantes das 76 páginas, contrato dos formulários, texto de privacidade e testes de navegador (navegação, idioma, menu móvel, WhatsApp, formulário, axe WCAG AA).
+
 ## 2026-11-25 — Envio direto de solicitações e confirmação
 
 - Atualizado o CTA dos formulários para “Enviar pedido” em português, com equivalentes localizados em inglês, espanhol, francês e alemão.

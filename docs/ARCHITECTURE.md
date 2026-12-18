@@ -1,6 +1,19 @@
 # Arquitetura do site comercial da Aureum
 
-## Estrutura vigente desde 11/11/2026
+## Estrutura vigente desde 17/12/2026 (novo design)
+
+- `site/render.mjs`: gera as 76 páginas (início, 9 destinos e 5 serviços em PT, EN, ES, FR e DE, mais `privacidade.html`) a partir dos módulos de conteúdo. Não há páginas HTML editadas à mão em `public/`.
+- `site/content/<idioma>.mjs`: todo o texto do site por idioma, com a mesma estrutura em todos. `*texto*` vira destaque em itálico e `\n` vira quebra de linha só em telas largas. `tests/site.test.mjs` falha se um idioma tiver chaves ou listas diferentes do português.
+- `site/content/privacy-sections.html`: texto aprovado do aviso de privacidade (versão 2026-11-25-v1), publicado sem alterações dentro do novo layout. Mudanças de conteúdo exigem nova aprovação e nova versão em `api/leads.mjs`.
+- `site/icons.mjs`: ícones exportados do Figma, com cor `currentColor`.
+- `public/assets/css/aureum-site.css` e `public/assets/js/aureum-site.js`: único sistema visual e único script de comportamento (cabeçalho, menus, painel de WhatsApp, prévia de serviços, destinos no celular).
+- `scripts/lead-forms.mjs` + `public/assets/js/aureum-lead-form.js`: inalterados no contrato com `/api/leads`; o build adiciona código de país, honeypot e consentimento localizado aos formulários gerados.
+- `scripts/search-metadata.mjs`, `scripts/content-security.mjs` e `scripts/verify.mjs`: canônicos e sitemap, CSP com hashes e verificação final do `dist/` (rotas, idiomas, formulários, referências e scripts).
+- `media/hero-tower-bridge/`, `api/`, `server/` e `vercel.json`: sem mudanças.
+
+Fonte do design: Figma "AUREUM INSTAGRAM" › Site / páginas atualizadas / GPT.
+
+## Estrutura anterior (11/11/2026 a 16/12/2026)
 
 - `public/`: fonte estática oficial recuperada, com 51 páginas em cinco idiomas, fotos, fontes e identidade vetorial.
 - `media/hero-tower-bridge/`: partes binárias e manifesto do vídeo original; o build recompõe o MP4 e verifica o SHA-256, sem baixar nenhum deployment.

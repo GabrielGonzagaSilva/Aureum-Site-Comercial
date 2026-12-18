@@ -1,18 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';
-import { relative } from 'node:path';
-import { filesUnder } from '../scripts/verify.mjs';
 import { localeFromPath, transformLeadFormsHtml } from '../scripts/lead-forms.mjs';
+import { routes, renderPage, routePath } from '../site/render.mjs';
 
-test('all public lead forms receive the same international contact controls in five locales', async () => {
-  const files = (await filesUnder('public')).filter((file) => file.endsWith('.html'));
+test('all rendered lead forms receive the same international contact controls in five locales', async () => {
   let pagesWithForms = 0;
   let totalForms = 0;
 
-  for (const file of files) {
-    const source = await readFile(file, 'utf8');
-    const locale = localeFromPath(relative('public', file));
+  for (const { code, route } of routes()) {
+    const source = await renderPage(code, route);
+    const file = routePath(code, route);
+    const locale = localeFromPath(file.replace(/^\//, ''));
+    assert.equal(locale, code, file + ': locale must follow the route');
     const originalForms = [...source.matchAll(/<form\b[^>]*>/gi)].filter((match) => /\bclass=["'][^"']*\blead\b[^"']*["']/i.test(match[0]));
     if (!originalForms.length) continue;
 
@@ -63,13 +62,13 @@ test('all public lead forms receive the same international contact controls in f
     }
     assert.match(output, /href=["']\/assets\/css\/aureum-lead-form\.css["']/i);
     assert.match(output, /src=["']\/assets\/js\/aureum-lead-form\.js["']/i);
-    assert.match(output, /href=["']\/assets\/css\/aureum-contact-modal\.css["']/i);
-    assert.match(output, /src=["']\/assets\/js\/aureum-contact-modal\.js["']/i);
+    assert.doesNotMatch(output, /aureum-contact-modal/i, file + ': the legacy contact modal must not be injected');
     assert.equal(transformLeadFormsHtml(output, locale), output, file + ': transformation must be idempotent');
   }
 
-  assert.equal(pagesWithForms, 50, 'all 50 marketing pages should expose contact forms');
-  assert.equal(totalForms, 500, 'the 10 existing contact forms per page must be preserved');
+  // Home (1) + nine destinations + visas + citizenship = 12 pages with one form each, in five locales.
+  assert.equal(pagesWithForms, 60, 'home, destination and long service pages expose a contact form');
+  assert.equal(totalForms, 60, 'each page with a form exposes exactly one');
 });
 
 test('localized contact guidance is available in all supported languages', () => {

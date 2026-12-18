@@ -28,7 +28,7 @@ Não publicar no site comercial:
 Quando for necessário explicar como é trabalhar com a Aureum, priorizar linguagem de **experiência e resultado percebido pelo cliente** — por exemplo: atendimento individual, clareza, atualização, responsabilidade e acompanhamento — sem revelar a mecânica interna que produz esses resultados.
 
 ## Localização e conteúdo multilíngue
-- Centralizar correções de copy em `scripts/localized-copy.mjs`; não replicar manualmente o mesmo texto nas páginas geradas.
+- Desde 17/12/2026, editar textos em `site/content/<idioma>.mjs` (todas as páginas são geradas por `site/render.mjs`); não replicar manualmente o mesmo texto nas páginas geradas.
 - O build aplica as correções às 50 páginas localizadas em `dist/`, antes da normalização do header.
 - Manter os valores de `data-intent` e `data-subject` no idioma da página para que a mensagem preparada corresponda à experiência apresentada.
 - Não alterar afirmações migratórias, textos de privacidade, elegibilidade, requisitos, prazos, preços ou garantias sem fonte oficial e validação da responsável técnica.
