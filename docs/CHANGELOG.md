@@ -1,5 +1,11 @@
 # Changelog — Aureum Site Comercial
 
+## 2026-12-18 — Logos mais nítidos e favicon refeito
+
+- Logos do cabeçalho, do menu do celular, do rodapé e da capa passam a ser desenhados como vetor dentro da página (`<svg>` com `aureum-logo.svg#aureum-reduzida` e a marca animada embutida), no lugar de `<img>`. O navegador desenha os contornos direto na tela: sem reamostragem quando a posição cai em fração de pixel e sem corte da suavização na borda da arte. Melhora visível nas telas comuns (1x), sobretudo em "assessoria internacional" e nas hastes finas de AUREUM.
+- Um único arquivo de logo (`aureum-logo.svg`) com a cor definida pelo CSS (branco, preto e bege), versionado no build como o favicon. Os arquivos originais da marca continuam em `assets/brand/`, sem alteração.
+- Favicon refeito para 16–32 px: sol maior no quadro, traço levemente reforçado e cantos arredondados. Novos `favicon.ico` (16, 32 e 48 px) e `apple-touch-icon.png` (180 px) para navegadores antigos e para a tela inicial do iPhone.
+
 ## 2026-12-18 — Capa só com a marca animada e ajuste fino ao Figma
 
 - Capa da home volta a mostrar apenas a marca animada sobre o vídeo desfocado (blur de 2,5 px com leve escala, como no site anterior). Removidos a frase e o botão adicionados em 17/12; no Figma, a capa desktop e mobile foi atualizada igual.

@@ -104,7 +104,7 @@ test('FAQ items expand and collapse', async ({ page }) => {
 test('home hero shows only the animated logo over the blurred video', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('.hero--home');
-  await expect(hero.locator('.hero__brand img')).toBeVisible();
+  await expect(hero.locator('.hero__brand .hero__mark')).toBeVisible();
   await expect(hero.locator('.btn, .hero__lead')).toHaveCount(0);
   const filter = await hero.locator('.hero__video').evaluate((video) => getComputedStyle(video).filter);
   expect(filter).toContain('blur');

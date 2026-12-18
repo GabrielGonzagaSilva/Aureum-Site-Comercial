@@ -117,7 +117,7 @@ export async function verify(root = 'dist') {
     for (const service of SERVICES) expected.push(join(root, prefix, 'servicos', service, 'index.html'));
     for (const page of expected) if (!files.includes(page)) failures.push(`Missing route ${page}`);
   }
-  const critical = ['privacidade.html', 'assets/hero-tower-bridge.mp4', 'assets/hero-tower-bridge-poster.jpg', 'assets/brand/aureum-motion-branco.svg', 'assets/brand/logo-reduzida-branco.svg', 'assets/brand/favicon-aureum.svg', 'assets/fonts/lora-400.woff2', 'assets/fonts/aureum-refined-inter-400.woff', 'assets/css/aureum-site.css', 'assets/js/aureum-site.js', 'assets/js/aureum-lead-form.js'];
+  const critical = ['privacidade.html', 'assets/hero-tower-bridge.mp4', 'assets/hero-tower-bridge-poster.jpg', 'assets/brand/aureum-motion-branco.svg', 'assets/brand/aureum-logo.svg', 'assets/brand/favicon-aureum.svg', 'favicon.ico', 'apple-touch-icon.png', 'assets/fonts/lora-400.woff2', 'assets/fonts/aureum-refined-inter-400.woff', 'assets/css/aureum-site.css', 'assets/js/aureum-site.js', 'assets/js/aureum-lead-form.js'];
   for (const asset of critical) if (!files.includes(join(root, asset))) failures.push(`Missing critical asset ${asset}`);
   if (marketingPages !== 75) failures.push('Expected 75 marketing pages; found ' + marketingPages);
   if (htmlFiles.length !== 76) failures.push(`Expected 76 pages; found ${htmlFiles.length}`);

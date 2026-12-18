@@ -10,6 +10,26 @@ import fr from './content/fr.mjs';
 import de from './content/de.mjs';
 
 export const SITE_ORIGIN = 'https://aureumassessoria.com.br';
+
+// Brand marks are drawn as inline vectors (not <img>) so the browser renders the outlines directly at any size
+// and position: no resampling of a pre-rasterised bitmap, no clipped antialiasing at the edges.
+const LOGO_SPRITE = '/assets/brand/aureum-logo.svg';
+const LOGO_VIEWBOX = '0 0 763.643 185.638';
+const logo = (className, width, label = '') => {
+  const height = Math.round((width * 185.638) / 763.643);
+  const a11y = label ? `role="img" aria-label="${attr(label)}"` : 'aria-hidden="true"';
+  return `<svg class="brand-logo ${className}" viewBox="${LOGO_VIEWBOX}" width="${width}" height="${height}" ${a11y} focusable="false"><use href="${LOGO_SPRITE}#aureum-reduzida"></use></svg>`;
+};
+// The animated hero mark is inlined with namespaced ids, classes and keyframes so it cannot collide with page CSS.
+const HERO_MARK_SOURCE = await readFile(new URL('../public/assets/brand/aureum-motion-branco.svg', import.meta.url), 'utf8');
+const heroMark = (label) => HERO_MARK_SOURCE
+  .replace(/<\?xml[^>]*>\s*/, '')
+  .replace(/<title[^>]*>[\s\S]*?<\/title>\s*/, '')
+  .replace(/<svg [^>]*>/, `<svg class="hero__mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 763.643 524.343" width="395" height="271" role="img" aria-label="${attr(label)}" focusable="false">`)
+  .replace(/id="horizon"/g, 'id="aureum-mark-horizon"').replace(/url\(#horizon\)/g, 'url(#aureum-mark-horizon)')
+  .replace(/\.(sun|word|signature)\b/g, '.aureum-mark-$1').replace(/class="(sun|word|signature)"/g, 'class="aureum-mark-$1"')
+  .replace(/\b(sunrise|rise|appear)\b/g, 'aureum-mark-$1')
+  .trim();
 export const LOCALES = { pt, en, es, fr, de };
 export const LOCALE_CODES = ['pt', 'en', 'es', 'fr', 'de'];
 export const COUNTRY_SLUGS = ['portugal', 'canada', 'londres', 'irlanda', 'espanha', 'australia', 'alemanha', 'franca', 'brasil'];
@@ -130,7 +150,7 @@ function header(ctx) {
   const ctaHref = ctx.route.requestAnchor ? `#${ctx.route.requestAnchor}` : anchor('contato');
   return `<header class="site-header${onHome ? ' site-header--home' : ''}" data-site-header>
 <div class="site-header__bar">
-<a class="site-header__logo" href="${onHome ? '#topo' : home}" aria-label="${attr(t.ui.homeLink)}"><img src="/assets/brand/logo-reduzida-branco.svg" alt="" width="156" height="38"></a>
+<a class="site-header__logo" href="${onHome ? '#topo' : home}" aria-label="${attr(t.ui.homeLink)}">${logo('site-header__mark', 156)}</a>
 <nav class="site-nav" aria-label="${attr(t.ui.mainNav)}"><ul class="site-nav__list">
 <li class="site-nav__item"><button class="site-nav__link" type="button" aria-expanded="false" aria-controls="panel-destinos">${escapeHtml(t.ui.nav.destinos)}${icon('chevron', 'i i--chevron')}</button>${panels.destinations}</li>
 <li class="site-nav__item"><button class="site-nav__link" type="button" aria-expanded="false" aria-controls="panel-servicos">${escapeHtml(t.ui.nav.servicos)}${icon('chevron', 'i i--chevron')}</button>${panels.services}</li>
@@ -154,7 +174,7 @@ function mobileMenu(ctx) {
   return `<div class="mobile-menu" id="mobile-menu" hidden data-mobile-menu>
 <div class="mobile-menu__backdrop" data-close-menu></div>
 <div class="mobile-menu__card" role="dialog" aria-modal="true" aria-label="${attr(t.ui.mainNav)}">
-<div class="mobile-menu__top"><a href="${home}" aria-label="${attr(t.ui.homeLink)}"><img src="/assets/brand/logo-reduzida-preto.svg" alt="" width="124" height="30"></a><nav class="mobile-menu__langs" aria-label="${attr(t.ui.language)}">${langs}</nav><button class="icon-button" type="button" data-close-menu aria-label="${attr(t.ui.closeMenu)}">${icon('fechar')}</button></div>
+<div class="mobile-menu__top"><a href="${home}" aria-label="${attr(t.ui.homeLink)}">${logo('mobile-menu__mark', 124)}</a><nav class="mobile-menu__langs" aria-label="${attr(t.ui.language)}">${langs}</nav><button class="icon-button" type="button" data-close-menu aria-label="${attr(t.ui.closeMenu)}">${icon('fechar')}</button></div>
 <ul class="mobile-menu__list">
 ${row(home, t.ui.nav.inicio)}
 ${group(t.ui.nav.destinos, destinations)}
@@ -183,7 +203,7 @@ function footer(ctx) {
 ${button(ctaHref, t.ui.cta, 'light')}
 </div>
 <div class="site-footer__main">
-<div class="site-footer__brand"><img src="/assets/brand/logo-reduzida-bege.svg" alt="Aureum — assessoria internacional" width="200" height="49" loading="lazy"><p>${plain(f.about)}</p><a class="f-social-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="${attr(f.instagram)}">${icon('instagram')}</a></div>
+<div class="site-footer__brand">${logo('site-footer__mark', 200, 'Aureum — assessoria internacional')}<p>${plain(f.about)}</p><a class="f-social-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="${attr(f.instagram)}">${icon('instagram')}</a></div>
 <div class="site-footer__col site-footer__col--destinations"><p class="eyebrow">${escapeHtml(f.columns.destinos)}</p><div class="site-footer__lists">${list(firstDestinations)}${list(otherDestinations)}</div></div>
 <div class="site-footer__col"><p class="eyebrow">${escapeHtml(f.columns.servicos)}</p>${list(SERVICE_SLUGS.map((s) => [servicePath(code, s), t.services[s].name]))}</div>
 <div class="site-footer__col site-footer__col--institutional"><div class="site-footer__group"><p class="eyebrow">${escapeHtml(f.columns.aureum)}</p>${list([[anchor('sobre'), f.links.sobre], [anchor('como-funciona'), f.links.como], [anchor('duvidas'), f.links.duvidas]])}</div><div class="site-footer__group"><p class="eyebrow">${escapeHtml(f.columns.atendimento)}</p>${list([[ctaHref, f.links.analise], [anchor('primeiro-contato'), f.links.primeiro]])}</div></div>
@@ -227,7 +247,9 @@ function layout(ctx, { title, description, body, bodyClass = '', image }) {
 <meta property="og:description" content="${attr(description)}">
 <meta property="og:image" content="${ogImage}">
 ${ctx.route.kind === 'privacy' ? '' : `${alt}\n<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${alternates.pt}">`}
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-aureum.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/aureum-refined-inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/aureum-site.css">
@@ -383,7 +405,7 @@ function homePage(ctx) {
 <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-tower-bridge-poster.jpg" aria-hidden="true" data-hero-video><source src="/assets/hero-tower-bridge.mp4" type="video/mp4"></video>
 <div class="hero__veil" aria-hidden="true"></div>
 <div class="hero__center">
-<h1 class="hero__brand" id="hero-title"><img src="/assets/brand/aureum-motion-branco.svg" alt="${attr(h.heroTitle)}" width="395" height="271" fetchpriority="high"></h1>
+<h1 class="hero__brand" id="hero-title">${heroMark(h.heroTitle)}</h1>
 </div>
 <a class="hero__scroll" href="#sobre"><span>${escapeHtml(t.ui.scroll)}</span>${icon('chevron', 'i i--chevron')}</a>
 </section>

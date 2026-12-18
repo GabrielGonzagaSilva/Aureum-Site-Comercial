@@ -33,15 +33,16 @@ await applySearchMetadata('dist');
 
 const outputFiles = await filesUnder('dist');
 const versions = new Map();
-for (const file of outputFiles.filter(file => /\.(?:js|css)$/.test(file) || file === 'dist/assets/brand/favicon-aureum.svg')) {
+const versionedBrand = new Set(['dist/assets/brand/favicon-aureum.svg', 'dist/assets/brand/aureum-logo.svg']);
+for (const file of outputFiles.filter(file => /\.(?:js|css)$/.test(file) || versionedBrand.has(file))) {
   const hash = createHash('sha256').update(await readFile(file)).digest('hex').slice(0, 12);
   versions.set('/' + file.slice('dist/'.length), hash);
 }
 for (const file of outputFiles.filter(file => file.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
-  const versioned = html.replace(/\b(href|src)=(['"])(\/[^'"?]+\.(?:js|css)|\/assets\/brand\/favicon-aureum\.svg)\2/g, (match, attribute, quote, url) => {
+  const versioned = html.replace(/\b(href|src)=(['"])(\/[^'"?#]+\.(?:js|css)|\/assets\/brand\/(?:favicon-aureum|aureum-logo)\.svg)(#[^'"]*)?\2/g, (match, attribute, quote, url, fragment = '') => {
     const version = versions.get(url);
-    return version ? `${attribute}=${quote}${url}?v=${version}${quote}` : match;
+    return version ? `${attribute}=${quote}${url}?v=${version}${fragment}${quote}` : match;
   });
   await writeFile(file, applyContentSecurity(versioned));
 }
